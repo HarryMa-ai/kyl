@@ -23,26 +23,27 @@ public interface CheckInMapper {
      * @param id 主键ID
      * @return 影响行数
      */
-    int deleteById(@Param("id") Long id);
+    int deleteCheckInById(@Param("id") Long id);
 
     /**
      * 根据ID动态更新入住申请记录（非空字段才更新）
      * @param checkIn 入住申请实体
      * @return 影响行数
      */
-    int updateById(CheckIn checkIn);
+    int updateCheckInById(CheckIn checkIn);
 
     /**
      * 根据ID查询入住申请记录
      * @param id 主键ID
      * @return 入住申请实体
      */
-    CheckIn selectById(@Param("id") Long id);
+    CheckIn selectCheckInById(@Param("id") Long id);
 
+    CheckIn selectCheckInByElderId(CheckIn checkIn);
     /**
      * 多条件查询入住申请记录列表（包含非空判断、等值/模糊筛选）
      * @param checkIn 查询条件实体
      * @return 入住申请记录列表
      */
-    List<CheckIn> selectListByCondition(CheckIn checkIn);
+    List<CheckIn> selectCheckInList(CheckIn checkIn);
 }
