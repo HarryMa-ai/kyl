@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="kyl-web" />
+        <module name="kyl-security" />
+        <module name="kyl-framework" />
+        <module name="kyl-service" />
+        <module name="kyl-common" />
+        <module name="kyl-pay" />
+      </profile>
+    </annotationProcessing>
+  </component>
+</project>

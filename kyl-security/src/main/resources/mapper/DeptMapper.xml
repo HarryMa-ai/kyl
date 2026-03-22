@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kyl.mapper.DeptMapper">
+    <resultMap id="BaseResultMap" type="com.kyl.entity.Dept">
+        <id property="id" column="id" />
+        <result property="parentDeptNo" column="parent_dept_no" />
+        <result property="deptNo" column="dept_no" />
+        <result property="deptName" column="dept_name" />
+        <result property="sortNo" column="sort_no" />
+        <result property="dataState" column="data_state" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="createBy" column="create_by" />
+        <result property="updateBy" column="update_by" />
+        <result property="leaderId" column="leader_id" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+    <resultMap id="BaseResultVoMap" type="com.kyl.vo.DeptVo">
+        <id property="id" column="id" />
+        <result property="parentDeptNo" column="parent_dept_no" />
+        <result property="deptNo" column="dept_no" />
+        <result property="deptName" column="dept_name" />
+        <result property="sortNo" column="sort_no" />
+        <result property="dataState" column="data_state" />
+        <result property="createTime" column="create_time" />
+        <result property="updateTime" column="update_time" />
+        <result property="createBy" column="create_by" />
+        <result property="updateBy" column="update_by" />
+        <result property="leaderId" column="leader_id" />
+        <result property="remark" column="remark" />
+        <result property="createDay" column="create_day"/>
+        <result property="leaderName" column="leader_name"/>
+        <result property="roleId" column="role_id"/>
+    </resultMap>
+    <select id="findDeptVoListByCondition" resultMap="BaseResultVoMap">
+        SELECT d.id,d.parent_dept_no,d.dept_no,d.dept_name,d.sort_no,d.data_state,
+               d.create_time,d.update_time,d.create_by,d.update_by,d.leader_id,d.remark,
+               u.real_name as leader_name,GROUP_CONCAT(rd.role_id) AS role_id,
+               DATE_FORMAT(d.create_time,'%Y-%m-%d') as create_day
+        FROM sys_dept d
+        LEFT JOIN sys_user u ON u.id = d.leader_id
+        LEFT JOIN sys_role_dept rd ON d.dept_no = rd.dept_no
+        <where>
+            <if test="deptDto.deptName != null and deptDto.deptName != ''">
+                AND d.dept_name LIKE CONCAT('%',#{deptDto.deptName},'%')
+            </if>
+            <if test="deptDto.parentDeptNo != null and deptDto.parentDeptNo != ''">
+                AND d.parent_dept_no LIKE CONCAT('%',#{deptDto.parentDeptNo},'%')
+            </if>
+            <if test="deptDto.dataState != null and deptDto.dataState != ''">
+                AND d.data_state = #{deptDto.dataState}
+            </if>
+        </where>
+        ORDER BY d.sort_no ASC,d.create_time ASC
+    </select>
+    <select id="findDeptVoListByRoleIds" resultMap="BaseResultVoMap">
+        SELECT d.id, d.parent_dept_no, d.dept_no, d.dept_name, d.sort_no, d.data_state, d.create_time,
+               d.update_time, d.create_by, d.update_by, d.leader_id, d.remark,
+               u.real_name as leader_name,rd.role_id AS role_id,
+               DATE_FORMAT(d.create_time,'%Y-%m-%d') as create_day
+        FROM sys_dept d
+        LEFT JOIN sys_role_dept rd ON d.dept_no = rd.dept_no
+        LEFT JOIN sys_user u ON u.id = d.leader_id
+        <where>
+            rd.role_id IN
+            <foreach collection="roleIdList" item="item" open="(" close=")" separator=",">
+                rd.role_id = #{roleIdList.item}
+            </foreach>
+        </where>
+
+    </select>
+</mapper>

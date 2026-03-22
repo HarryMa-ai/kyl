@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 命名空间必须与Mapper接口全类名一致 -->
+<mapper namespace="com.kyl.mapper.AccreditationRecordMapper">
+
+    <!-- 通用结果集映射，避免重复编写 -->
+    <resultMap id="BaseResultMap" type="com.kyl.entity.AccreditationRecord">
+        <id column="id" property="id"/>
+        <result column="opinion" property="opinion"/>
+        <result column="type" property="type"/>
+        <result column="approver_id" property="approverId"/>
+        <result column="approver_name" property="approverName"/>
+        <result column="approver_name_role" property="approverNameRole"/>
+        <result column="next_approver_id" property="nextApproverId"/>
+        <result column="next_approver" property="nextApprover"/>
+        <result column="next_approver_role" property="nextApproverRole"/>
+        <result column="bussniess_id" property="bussniessId"/>
+        <result column="current_step" property="currentStep"/>
+        <result column="next_step" property="nextStep"/>
+        <result column="audit_status" property="auditStatus"/>
+        <result column="step_no" property="stepNo"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="create_by" property="createBy"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="handle_type" property="handleType"/>
+    </resultMap>
+
+    <!-- 新增操作 -->
+    <insert id="insert" parameterType="com.kyl.entity.AccreditationRecord">
+        INSERT INTO accraditation_record (
+            opinion, type, approver_id, approver_name, approver_name_role,
+            next_approver_id, next_approver, next_approver_role, bussniess_id,
+            current_step, next_step, audit_status, step_no, create_time,
+            update_time, create_by, update_by, handle_type
+        ) VALUES (
+                     #{opinion}, #{type}, #{approverId}, #{approverName}, #{approverNameRole},
+                     #{nextApproverId}, #{nextApprover}, #{nextApproverRole}, #{bussniessId},
+                     #{currentStep}, #{nextStep}, #{auditStatus}, #{stepNo}, #{createTime},
+                     #{updateTime}, #{createBy}, #{updateBy}, #{handleType}
+                 )
+    </insert>
+
+    <!-- 根据ID删除 -->
+    <delete id="deleteById" parameterType="java.lang.Long">
+        DELETE FROM accraditation_record WHERE id = #{id}
+    </delete>
+
+    <!-- 动态更新（非空字段才更新） -->
+    <update id="updateById" parameterType="com.kyl.entity.AccreditationRecord">
+        UPDATE accraditation_record
+        <set>
+            <if test="opinion != null and opinion != ''">
+                opinion = #{opinion},
+            </if>
+            <if test="type != null">
+                type = #{type},
+            </if>
+            <if test="approverId != null">
+                approver_id = #{approverId},
+            </if>
+            <if test="approverName != null and approverName != ''">
+                approver_name = #{approverName},
+            </if>
+            <if test="approverNameRole != null and approverNameRole != ''">
+                approver_name_role = #{approverNameRole},
+            </if>
+            <if test="nextApproverId != null">
+                next_approver_id = #{nextApproverId},
+            </if>
+            <if test="nextApprover != null and nextApprover != ''">
+                next_approver = #{nextApprover},
+            </if>
+            <if test="nextApproverRole != null and nextApproverRole != ''">
+                next_approver_role = #{nextApproverRole},
+            </if>
+            <if test="bussniessId != null">
+                bussniess_id = #{bussniessId},
+            </if>
+            <if test="currentStep != null and currentStep != ''">
+                current_step = #{currentStep},
+            </if>
+            <if test="nextStep != null and nextStep != ''">
+                next_step = #{nextStep},
+            </if>
+            <if test="auditStatus != null">
+                audit_status = #{auditStatus},
+            </if>
+            <if test="stepNo != null">
+                step_no = #{stepNo},
+            </if>
+            <if test="updateTime != null">
+                update_time = #{updateTime},
+            </if>
+            <if test="updateBy != null">
+                update_by = #{updateBy},
+            </if>
+            <if test="handleType != null">
+                handle_type = #{handleType},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询 -->
+    <select id="selectById" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        SELECT * FROM accraditation_record WHERE id = #{id}
+    </select>
+
+    <!-- 多条件组合查询（包含条件判断） -->
+    <select id="selectListByCondition" parameterType="com.kyl.entity.AccreditationRecord" resultMap="BaseResultMap">
+        SELECT * FROM accraditation_record
+        <where>
+            <!-- 审批类型筛选 -->
+            <if test="type != null">
+                AND type = #{type}
+            </if>
+            <!-- 审核状态筛选 -->
+            <if test="auditStatus != null">
+                AND audit_status = #{auditStatus}
+            </if>
+            <!-- 业务ID筛选 -->
+            <if test="bussniessId != null">
+                AND bussniess_id = #{bussniessId}
+            </if>
+            <!-- 审批人ID筛选 -->
+            <if test="approverId != null">
+                AND approver_id = #{approverId}
+            </if>
+            <!-- 处理类型筛选 -->
+            <if test="handleType != null">
+                AND handle_type = #{handleType}
+            </if>
+            <!-- 审批意见模糊查询 -->
+            <if test="opinion != null and opinion != ''">
+                AND opinion LIKE CONCAT('%', #{opinion}, '%')
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

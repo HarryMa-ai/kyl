@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.kyl.mapper.UserMapper">
+    <resultMap id="BaseResultVoMap" type="com.kyl.vo.UserVo">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="user_type" property="userType"/>
+        <result column="nick_name" property="nickName"/>
+        <result column="avatar" property="avatar"/>
+        <result column="email" property="email"/>
+        <result column="real_name" property="realName"/>
+        <result column="mobile" property="mobile"/>
+        <result column="sex" property="sex"/>
+        <result column="remark" property="remark"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="open_id" property="openId"/>
+        <result column="dept_no" property="deptNo"/>
+        <result column="post_no" property="postNo"/>
+        <result column="data_state" property="dataState"/>
+        <result column="create_by" property="createBy"/>
+        <result column="update_by" property="updateBy"/>
+        <result column="dept_name" property="dept"/>
+        <result column="post_name" property="post"/>
+    </resultMap>
+
+    <select id="selectPageList" resultMap="BaseResultVoMap">
+        SELECT u.id, u.username, u.open_id, u.user_type, u.avatar,u.nick_name, u.email,
+                u.real_name, u.mobile, u.sex, u.data_state, u.dept_no, u.post_no,
+                u.create_time, u.update_time,u.remark,u.create_by,u.update_by,d.dept_name,p.post_name
+        FROM sys_user u
+        LEFT JOIN kyl_sanatorium_db.sys_dept d ON u.dept_no = d.dept_no
+        LEFT JOIN kyl_sanatorium_db.sys_post p ON u.post_no = p.post_no
+        <where>
+            <if test="userDto.realName!=null and userDto.realName!=''">
+                AND u.real_name like concat('%',#{userDto.realName},'%')
+            </if>
+            <if test="userDto.username!=null and userDto.username!=''">
+                AND u.username like concat('%',#{userDto.username},'%')
+            </if>
+            <if test="userDto.email!=null and userDto.email!=''">
+                AND u.email like concat('%',#{userDto.email},'%')
+            </if>
+            <if test="userDto.deptNo!=null and userDto.deptNo!=''">
+                AND u.dept_no like concat(#{userDto.deptNo},'%')
+            </if>
+            <if test="userDto.dataState!=null and userDto.dataState!=''">
+                AND u.data_state = #{userDto.dataState}
+            </if>
+        </where>
+
+        ORDER BY u.post_no ASC, u.create_time DESC
+    </select>
+</mapper>
