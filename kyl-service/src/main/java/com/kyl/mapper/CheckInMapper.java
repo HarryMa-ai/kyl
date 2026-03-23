@@ -16,7 +16,7 @@ public interface CheckInMapper {
      * @param checkIn 入住申请实体
      * @return 影响行数
      */
-    int insert(CheckIn checkIn);
+    int insertCheckIn(CheckIn checkIn);
 
     /**
      * 根据ID删除入住申请记录
