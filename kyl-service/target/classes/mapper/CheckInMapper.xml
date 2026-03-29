@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- 对应指定的Mapper接口包名 -->
+<mapper namespace="com.kyl.mapper.CheckInMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        id, check_in_code, title, elder_id, counselor, check_in_time,
+        reason, remark, applicat, dept_no, applicat_id, create_time,
+        flow_status, status, other_apply_info, review_info, update_time
+    </sql>
+
+    <!-- 新增入住申请 -->
+    <insert id="insertCheckIn" parameterType="com.kyl.entity.CheckIn">
+        INSERT INTO check_in (
+            check_in_code, title, elder_id, counselor, check_in_time,
+            reason, remark, applicat, dept_no, applicat_id, create_time,
+            flow_status, status, other_apply_info, review_info, update_time
+        ) VALUES (
+                     #{checkInCode}, #{title}, #{elderId}, #{counselor}, #{checkInTime},
+                     #{reason}, #{remark}, #{applicat}, #{deptNo}, #{applicatId}, #{createTime},
+                     #{flowStatus}, #{status}, #{otherApplyInfo}, #{reviewInfo}, #{updateTime}
+                 )
+    </insert>
+
+    <!-- 根据ID删除入住申请 -->
+    <delete id="deleteCheckInById" parameterType="java.lang.Long">
+        DELETE FROM check_in WHERE id = #{id}
+    </delete>
+
+    <!-- 动态更新入住申请（只更新非空字段） -->
+    <update id="updateCheckInById" parameterType="com.kyl.entity.CheckIn">
+        UPDATE check_in
+        <set>
+            <if test="checkInCode != null and checkInCode != ''">check_in_code = #{checkInCode},</if>
+            <if test="title != null and title != ''">title = #{title},</if>
+            <if test="elderId != null">elder_id = #{elderId},</if>
+            <if test="counselor != null and counselor != ''">counselor = #{counselor},</if>
+            <if test="checkInTime != null">check_in_time = #{checkInTime},</if>
+            <if test="reason != null and reason != ''">reason = #{reason},</if>
+            <if test="remark != null and remark != ''">remark = #{remark},</if>
+            <if test="applicat != null and applicat != ''">applicat = #{applicat},</if>
+            <if test="deptNo != null and deptNo != ''">dept_no = #{deptNo},</if>
+            <if test="applicatId != null">applicat_id = #{applicatId},</if>
+            <if test="flowStatus != null">flow_status = #{flowStatus},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="otherApplyInfo != null">other_apply_info = #{otherApplyInfo},</if>
+            <if test="reviewInfo != null">review_info = #{reviewInfo},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 根据ID查询入住申请详情 -->
+    <select id="selectCheckInById" parameterType="java.lang.Long" resultType="com.kyl.entity.CheckIn">
+        SELECT <include refid="Base_Column_List"/>
+        FROM check_in
+        WHERE id = #{id}
+    </select>
+
+    <!-- 根据老人ID查询入住申请记录 -->
+    <select id="selectCheckInByElderId" parameterType="java.lang.Long" resultType="com.kyl.entity.CheckIn">
+        SELECT <include refid="Base_Column_List"/>
+        FROM check_in
+        WHERE elder_id = #{elderId}
+        ORDER BY create_time DESC
+    </select>
+
+    <!-- 多条件查询入住申请列表 -->
+    <select id="selectCheckInList" parameterType="com.kyl.entity.CheckIn" resultType="com.kyl.entity.CheckIn">
+        SELECT <include refid="Base_Column_List"/>
+        FROM check_in
+        <where>
+            <if test="checkInCode != null and checkInCode != ''">
+                AND check_in_code = #{checkInCode}
+            </if>
+            <if test="title != null and title != ''">
+                AND title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="elderId != null">
+                AND elder_id = #{elderId}
+            </if>
+            <if test="flowStatus != null">
+                AND flow_status = #{flowStatus}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="applicat != null and applicat != ''">
+                AND applicat LIKE CONCAT('%', #{applicat}, '%')
+            </if>
+            <if test="deptNo != null and deptNo != ''">
+                AND dept_no = #{deptNo}
+            </if>
+            <!-- 时间范围查询示例（可根据需求扩展） -->
+            <if test="createTimeStart != null">
+                AND create_time &gt;= #{createTimeStart}
+            </if>
+            <if test="createTimeEnd != null">
+                AND create_time &lt;= #{createTimeEnd}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

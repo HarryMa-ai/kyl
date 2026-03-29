@@ -1,9 +1,40 @@
 package com.kyl.service;
 
 
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.kyl.base.ResponseResult;
 import com.kyl.dto.CheckInDto;
+import com.kyl.dto.ElderDto;
+import com.kyl.entity.CheckIn;
+import com.kyl.entity.Dept;
+import com.kyl.entity.Elder;
+import com.kyl.entity.User;
+import com.kyl.mapper.CheckInMapper;
+import com.kyl.mapper.ElderMapper;
+import com.kyl.mapper.UserMapper;
+import com.kyl.utils.BeanConv;
+import com.kyl.utils.CodeUtil;
+import com.kyl.utils.ObjectUtil;
+import com.kyl.utils.UserThreadLocal;
+import org.activiti.engine.RepositoryService;
+import org.activiti.engine.RuntimeService;
+import org.activiti.engine.TaskService;
+import org.activiti.engine.impl.identity.Authentication;
+import org.activiti.engine.runtime.ProcessInstance;
+import org.activiti.engine.task.Task;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import static org.activiti.api.process.model.builders.ProcessPayloadBuilder.setVariables;
 
 /**
  * @author WanJl
@@ -14,22 +45,141 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class CheckInService {
+    @Autowired
+    private ElderMapper elderMapper;
+    @Autowired
+    private RepositoryService repositoryService;
+    @Autowired
+    private RuntimeService runtimeService;
+    @Autowired
+    private TaskService taskService;
+    @Autowired
+    private RedisTemplate redisTemplate;
+    @Autowired
+    private CheckInMapper checkInMapper;
+    @Autowired
+    private DeptService deptService;
+    @Autowired
+    private UserMapper userMapper;
+    private static final String CHECK_IN_CODE_PREFIX = null;
     /**
      * 创建入住申请
      * @return 统一响应结果
      */
     public ResponseResult createCheckIn(CheckInDto checkInDto){
         //1、验证状态，如果老人已经发起申请，就不能再次发起
-
+        //获取身份证号
+        if(ObjectUtil.isEmpty(checkInDto))
+            return ResponseResult.error("老人信息为空");
+        ElderDto elderDto = checkInDto.getElderDto();
+        String idCardNo = elderDto.getIdCardNo();
+        Elder elder = elderMapper.selectElderByIdCardNo(idCardNo);
+        //判断老人申请状态
+        if(ObjectUtil.isNotEmpty(elder) && !elder.getStatus().equals(5)){
+            return ResponseResult.error(elder.getName()+ "该老人已经发起申请！");
+        }
         //2、保存老人信息
-
+        String otherApplyInfo = checkInDto.getOtherApplyInfo();
+        JSONObject bean = JSONUtil.toBean(otherApplyInfo, JSONObject.class);
+        elderDto.setAge(bean.getStr("age"));
+        elderDto.setImage(bean.getStr("image"));
+        elderDto.setSex("sex");
+        elderMapper.insertElder(elderDto);
         //3、保存入住申请信息
-
+        CheckIn checkIn = BeanConv.toBean(checkInDto, CheckIn.class);
+        checkIn.setOtherApplyInfo(JSONUtil.toJsonStr(checkInDto));
+        //生成编号
+        CodeUtil.generateCode(CHECK_IN_CODE_PREFIX, redisTemplate, 5);
+        //生成标题
+        checkIn.setTitle(elderDto.getName() + "的入住申请");
+        //老人id
+        checkIn.setElderId(elderDto.getId());
+        //疗养顾问
+        String subject = UserThreadLocal.getSubject();
+        User user = JSONUtil.toBean(subject, User.class);
+        //申请人
+        checkIn.setCounselor(user.getRealName());
+        checkIn.setApplicat(user.getRealName());
+        //申请人id
+        checkIn.setApplicatId(user.getId());
+        //部门编号
+        checkIn.setDeptNo(user.getDeptNo());
+        //流程状态
+        checkIn.setFlowStatus(CheckIn.FlowStatus.APPLY.getCode());
+        //审核状态
+        checkIn.setStatus(CheckIn.Status.APPLICATION.getCode());
+        checkInMapper.insertCheckIn(checkIn);
         //4、保存流程变量
-
+        Map<String, Object> variables = setVariables(checkIn);
         //启动流程实例，并且自动完成首节点
-
+        start(checkIn.getId(), "checkIn", user, variables, true);
         //6、保存审核记录
-        return null;
+        return ResponseResult.success();
+    }
+    private Map<String, Object> setVariables(CheckIn checkIn){
+        Map<String, Object> variables = new HashMap<>();
+        //疗养顾问
+        variables.put("assignee0", checkIn.getApplicatId());
+        //其他信息
+        variables.put("assigneeName", checkIn.getApplicat());
+        variables.put("processTitle", checkIn.getTitle());
+        //获取护理部主管
+        QueryWrapper<Dept> wrapper = new QueryWrapper<>();
+        wrapper.eq("dept_no", "100001005000000");
+        Dept dept = deptService.getOne(wrapper);
+        variables.put("assignee1", dept.getLeaderId());
+        //院长
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("dept_no", "100001001000000");
+        User user = userMapper.selectOne(queryWrapper);
+        variables.put("assignee2", user.getId());
+        //疗养顾问
+        variables.put("assignee3", checkIn.getApplicat());
+        //法务部员工
+        QueryWrapper<User> queryWrapper1 = new QueryWrapper<>();
+        queryWrapper1.eq("dept_no", "100001007000000");
+        List<User> users = userMapper.selectList(queryWrapper1);
+        variables.put("assignee4",users.get(0));
+        //设置流程类型
+        variables.put("processType", 3);
+        //设置流程Code
+        variables.put("processCode", checkIn.getCheckInCode());
+        //流程类型状态
+        variables.put("processStatus", 1);
+        return variables;
+    }
+    private void start(Long checkInId, String processKey, User user, Map<String, Object> variables, boolean isFirst) {
+        String businessKey = processKey + ":" + checkInId;
+        //启动流程实例
+        startProcessInstance(processKey, businessKey, variables);
+        //用户登录，防止报错异常
+        Authentication.setAuthenticatedUserId(user.getId().toString());
+        //查询任务
+        List<Task> list = taskService.createTaskQuery()
+                .processDefinitionKey(processKey)
+                .taskAssignee(user.getId().toString())
+                .list();
+        //获取流程定义
+        list = list.stream().filter(t -> "0".equals(t.getFormKey()))//0表示发起入住申请，1表示入住评估处理....
+                .collect(Collectors.toList());//获取发起入住申请任务
+        //判断是否任务列表为空，判断是否自动处理
+        if (!CollectionUtils.isEmpty(list) && isFirst) {
+            for (Task task : list) {
+                Map<String, Object> variables2 = new HashMap<>();
+                variables2.put("processStatus", 1);
+                variables2.put("ops", 1);
+
+                //提交任务
+                taskService.complete(task.getId(), variables2);
+            }
+        }
+    }
+    private ProcessInstance startProcessInstance(String processKey, String businessKey, Map<String, Object> variables) {
+        ProcessInstance processInstance = runtimeService.startProcessInstanceByKey(
+                processKey,
+                businessKey,
+                variables
+        );
+        return processInstance;
     }
 }

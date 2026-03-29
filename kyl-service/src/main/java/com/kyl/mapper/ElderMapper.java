@@ -1,6 +1,7 @@
 package com.kyl.mapper;
 
 
+import com.kyl.dto.ElderDto;
 import com.kyl.entity.Elder;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -20,10 +21,10 @@ public interface ElderMapper {
     /**
      * 新增老人信息
      *
-     * @param elder 老人实体
+     * @param elderDto 老人实体
      * @return 影响行数
      */
-    int insertElder(Elder elder);
+    int insertElder(ElderDto elderDto);
 
     /**
      * 根据ID删除老人信息

@@ -13,15 +13,11 @@
     </sql>
 
     <!-- 新增老人信息 -->
-    <insert id="insertElder" parameterType="com.kyl.entity.Elder">
+    <insert id="insertElder" parameterType="com.kyl.dto.ElderDto">
         INSERT INTO elder (
-            name, image, id_card_no, age, sex, status, phone,
-            create_time, update_time, create_by, update_by, remark,
-            bed_number, bed_id
+            name, image, status, id_card_no, phone, age, sex
         ) VALUES (
-                     #{name}, #{image}, #{idCardNo}, #{age}, #{sex}, #{status}, #{phone},
-                     #{createTime}, #{updateTime}, #{createBy}, #{updateBy}, #{remark},
-                     #{bedNumber}, #{bedId}
+                     #{name}, #{image}, #{status}, #{idCardNo}, #{phone}, #{age}, #{sex}
                  )
     </insert>
 
