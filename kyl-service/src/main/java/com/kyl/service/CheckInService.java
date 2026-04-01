@@ -6,6 +6,8 @@ import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.kyl.base.ResponseResult;
+import com.kyl.constant.AccreditationRecordConstant;
+import com.kyl.constant.RetreatConstant;
 import com.kyl.dto.CheckInDto;
 import com.kyl.dto.ElderDto;
 import com.kyl.entity.CheckIn;
@@ -19,6 +21,7 @@ import com.kyl.utils.BeanConv;
 import com.kyl.utils.CodeUtil;
 import com.kyl.utils.ObjectUtil;
 import com.kyl.utils.UserThreadLocal;
+import com.kyl.vo.RecordVo;
 import org.activiti.engine.RepositoryService;
 import org.activiti.engine.RuntimeService;
 import org.activiti.engine.TaskService;
@@ -61,6 +64,8 @@ public class CheckInService {
     private DeptService deptService;
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private AccreditationRecordService accreditationRecordService;
     private static final String CHECK_IN_CODE_PREFIX = null;
     /**
      * 创建入住申请
@@ -80,7 +85,7 @@ public class CheckInService {
         }
         //2、保存老人信息
         String otherApplyInfo = checkInDto.getOtherApplyInfo();
-        JSONObject bean = JSONUtil.toBean(otherApplyInfo, JSONObject.class);
+        JSONObject bean = JSONUtil.parseObj(otherApplyInfo);
         elderDto.setAge(bean.getStr("age"));
         elderDto.setImage(bean.getStr("image"));
         elderDto.setSex("sex");
@@ -114,7 +119,50 @@ public class CheckInService {
         //启动流程实例，并且自动完成首节点
         start(checkIn.getId(), "checkIn", user, variables, true);
         //6、保存审核记录
+        //获取到下一个审核人
+        Long nextAssignee = getNextAssignee("checkIn", "checkIn:" + checkIn.getId());
+        //封装审核记录信息
+        RecordVo recordVo = getRecordVo(
+                checkIn,    //入住的对象
+                user,   //当前登录的用户
+                AccreditationRecordConstant.RECORD_TYPE_CHECK_IN.getCode(),// 当前入住申请的审核状态  ?? 应该自动同意
+                "同意",   //操作的意见
+                "发起申请-申请入住",    //当前步骤
+                "护理组组长处理-入住评估",//下一步的操作人
+                nextAssignee,//下一个审核人id
+                AccreditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED.getCode()
+        );
+        //保存审核信息
+        accreditationRecordService.saveRecord(recordVo);
+
         return ResponseResult.success();
+    }
+    private RecordVo getRecordVo(CheckIn checkIn, User user, Integer status, String option,
+                                 String step, String nextStep, Long nextAssignee, Integer handleType){
+        RecordVo record = new RecordVo();
+        record.setId(checkIn.getId());//入住id
+        record.setType(AccreditationRecordConstant.RECORD_TYPE_CHECK_IN.getCode());// 类型
+        record.setFlowStatus(checkIn.getFlowStatus());//流程状态
+        record.setHandleType(handleType);//处理类型
+        record.setStatus(status);//状态
+        record.setOption(option);//操作意见
+        record.setNextStep(nextStep);//下一步操作
+        record.setNextAssignee(nextAssignee);//下一个审核人
+        record.setUserId(user.getId());//用户id
+        record.setRealName(user.getRealName());//用户名称
+        record.setStep(step);//当前步骤
+        return record;
+    }
+    private Long getNextAssignee(String processKey, String businessKey) {
+        //根据流程实例id和业务key查询当前任务
+        Task task = taskService.createTaskQuery()
+                .processDefinitionKey(processKey)
+                .processInstanceBusinessKey(businessKey)
+                .singleResult();
+        if (task != null){
+            return Long.parseLong(task.getAssignee());  //返回下一个审核人id
+        }
+        return null;
     }
     private Map<String, Object> setVariables(CheckIn checkIn){
         Map<String, Object> variables = new HashMap<>();
@@ -125,19 +173,19 @@ public class CheckInService {
         variables.put("processTitle", checkIn.getTitle());
         //获取护理部主管
         QueryWrapper<Dept> wrapper = new QueryWrapper<>();
-        wrapper.eq("dept_no", "100001005000000");
+        wrapper.eq("dept_no", RetreatConstant.NURSING_DEPARTMENT);
         Dept dept = deptService.getOne(wrapper);
         variables.put("assignee1", dept.getLeaderId());
         //院长
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("dept_no", "100001001000000");
+        queryWrapper.eq("dept_no", RetreatConstant.PRESIDENT_OFFICE);
         User user = userMapper.selectOne(queryWrapper);
         variables.put("assignee2", user.getId());
         //疗养顾问
         variables.put("assignee3", checkIn.getApplicat());
         //法务部员工
         QueryWrapper<User> queryWrapper1 = new QueryWrapper<>();
-        queryWrapper1.eq("dept_no", "100001007000000");
+        queryWrapper1.eq("dept_no", RetreatConstant.LEGAL_DEPARTMENT);
         List<User> users = userMapper.selectList(queryWrapper1);
         variables.put("assignee4",users.get(0));
         //设置流程类型
@@ -174,6 +222,7 @@ public class CheckInService {
             }
         }
     }
+    //启动流程实例
     private ProcessInstance startProcessInstance(String processKey, String businessKey, Map<String, Object> variables) {
         ProcessInstance processInstance = runtimeService.startProcessInstanceByKey(
                 processKey,

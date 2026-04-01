@@ -1,12 +1,14 @@
 package com.kyl.mapper;
 
 import com.kyl.entity.CheckInConfig;
+import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import java.util.List;
 
 /**
  * 入住配置表 Mapper接口
  */
+@Mapper
 public interface CheckInConfigMapper {
 
     /**

@@ -4,9 +4,10 @@ import lombok.Data;
 
 /**
  * @author WanJl
+ *
  */
 @Data
-public class RecoreVo {
+public class RecordVo {
 
     /**
      * 主键

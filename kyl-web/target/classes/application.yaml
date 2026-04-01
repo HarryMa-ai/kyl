@@ -51,10 +51,8 @@ mybatis:
     default-fetch-size: 100
 
 mybatis-plus:
-  # mapper配置文件的路径
-  mapper-locations: classpath:mapper/*.xml
-  # 扫描entity包（用于别名设置，简化xml中的类名）
-  type-aliases-package: com.kyl.entity
+  mapper-locations: classpath*:mapper/*.xml
+  type-aliases-package: com.kyl.vo,com.kyl.entity
   #全局配置
   global-config:
     db-config:

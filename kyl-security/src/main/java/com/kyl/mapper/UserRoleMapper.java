@@ -3,7 +3,10 @@ package com.kyl.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.kyl.entity.UserRole;
+import com.kyl.vo.UserRoleVO;
 import org.apache.ibatis.annotations.Mapper;
+
+import java.util.List;
 
 /**
  * @author WanJl
@@ -14,4 +17,6 @@ import org.apache.ibatis.annotations.Mapper;
  */
 @Mapper
 public interface UserRoleMapper extends BaseMapper<UserRole> {
+    List<UserRoleVO> selectByUserIdAfter(Long userId);
+
 }
