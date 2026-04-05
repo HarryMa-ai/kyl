@@ -12,11 +12,15 @@ import com.kyl.dto.ElderDto;
 import com.kyl.dto.MemberElderDto;
 import com.kyl.entity.AccreditationRecord;
 import com.kyl.entity.CheckIn;
+import com.kyl.entity.User;
 import com.kyl.mapper.CheckInMapper;
+import com.kyl.service.AccreditationRecordService;
 import com.kyl.service.ActFlowCommService;
 import com.kyl.service.CheckInService;
 import com.kyl.utils.ObjectUtil;
+import com.kyl.utils.UserThreadLocal;
 import com.kyl.vo.CheckInVo;
+import com.kyl.vo.RecordVo;
 import com.kyl.vo.retreat.TasVo;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiOperation;
@@ -43,6 +47,8 @@ public class CheckInController {
     private CheckInMapper checkInMapper;
     @Autowired
     private ActFlowCommService actFlowCommService;
+    @Autowired
+    private AccreditationRecordService accraditationRecordService;
     /**
      * 创建入住申请
      * @return 统一响应结果
@@ -123,13 +129,28 @@ public class CheckInController {
     @ApiOperation(value = "评估", notes = "传入入住对象")
     public ResponseResult review(@RequestBody @ApiParam(value = "入住对象", required = true) CheckInDto checkInDto){
         //1. **查询并更新入住单**：根据传入的 `CheckInDto` 对象中的 ID，从数据库中查询对应的入住单 `CheckIn`。将入住单的流程状态 `flowStatus` 更新为“审批中”（`CheckIn.FlowStatus.APPROVAL.getCode()`），并将传入的 `CheckInDto` 对象序列化为 JSON 字符串，保存为健康评估数据 `reviewInfo`。最后更新数据库中的入住单记录。
-
+        CheckIn checkIn = checkInMapper.selectCheckInById(checkInDto.getId());
+        checkIn.setFlowStatus(CheckIn.FlowStatus.APPROVAL.getCode());
+        String jsonStr = JSONUtil.toJsonStr(checkInDto);
+        checkIn.setReviewInfo(jsonStr);
+        checkInMapper.updateCheckInById(checkIn);
         //2. **获取当前操作用户**：从当前线程的本地变量中获取用户主题信息 `subject`，并将其反序列化为 `User` 对象，以获取执行评估操作的用户身份。
-
+        String subject = UserThreadLocal.getSubject();
+        User user = JSONUtil.toBean(subject, User.class);
         //3. **完成流程任务**：调用流程服务 `actFlowCommService.completeProcess` 方法，完成与当前 `checkInDto` 中 `taskId` 关联的流程任务。传入的参数表明任务由当前用户完成，处理结果为“通过”（参数 `1`），不设置新的流程变量。
-
+        String taskId = checkInDto.getTaskId();
+        actFlowCommService.completeProcess(
+                checkInDto.getTaskId(),       // 任务ID
+                user.getId().toString(),      // 当前处理人ID
+                1,                           // 审批结果：1=通过
+                "同意评估",                   // 审批意见
+                null                         // 流程变量（无需则传null）
+        );
         //4. **获取下一步处理人**：根据流程定义键（"checkIn-new"）和业务标识（"checkIn-new:" + 入住单ID），调用流程服务获取下一步任务的处理人ID（`nextAssignee`）。
-
+        Long nextAssignee = actFlowCommService.getNextAssignee(
+                "checkIn-new",               // 流程定义键
+                "checkIn-new:" + checkIn.getId() // 业务标识
+        );
   /*
     5. **记录审批操作**：调用 `getRecordVo` 方法，构建一个操作记录对象 `RecordVo`。该记录包含以下关键信息：
        - 关联的入住单和当前操作用户
@@ -140,9 +161,20 @@ public class CheckInController {
        - 指定下一步处理人 (`nextAssignee`)
        - 记录处理类型为“已处理”（`AccraditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED`）
     */
-
+        RecordVo recordVo = new RecordVo();
+        recordVo.setId(checkIn.getId());
+        recordVo.setUserId(user.getId());
+        recordVo.setRealName(user.getRealName());
+        recordVo.setType(AccreditationRecordConstant.RECORD_TYPE_CHECK_IN.getCode());
+        recordVo.setStatus(AccreditationRecordConstant.AUDIT_STATUS_PASS.code);
+        recordVo.setOption("同意");
+        recordVo.setStep("护理部组长处理-入住评估");
+        recordVo.setNextStep("副院长处理-入住审批");
+        recordVo.setNextAssignee(nextAssignee);
+        recordVo.setHandleType(AccreditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED.code);
         //6. **保存操作记录**：将构建好的 `RecordVo` 对象通过 `accraditationRecordService.insert` 方法持久化到数据库，形成一条审批历史。
-
+        accraditationRecordService.insert(recordVo);
         //7. **返回结果**：操作成功后，返回一个成功的 `ResponseResult` 响应。
+        return ResponseResult.success();
     }
 }

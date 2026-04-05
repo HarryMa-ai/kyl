@@ -1187,3 +1187,96 @@ Caused by: java.lang.NullPointerException: null
 2026-04-05 13:40:35.938 [http-nio-9995-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor-Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/*+json, application/json, application/*+json]
 2026-04-05 13:40:35.938 [http-nio-9995-exec-10] DEBUG o.s.w.s.m.m.a.RequestResponseBodyMethodProcessor-Writing [ResponseResult(code=200, msg=操作成功, data=PageResponse(total=1, pageSize=1, pages=1, page=1, records=[ (truncated)...]
 2026-04-05 13:40:35.939 [http-nio-9995-exec-10] DEBUG org.springframework.web.servlet.DispatcherServlet-Completed 200 OK
+2026-04-05 15:48:53.999 [SpringApplicationShutdownHook] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Stopping...
+2026-04-05 15:48:54.000 [SpringApplicationShutdownHook] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Stopped.
+2026-04-05 15:48:54.000 [SpringApplicationShutdownHook] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Stopping...
+2026-04-05 15:48:54.000 [SpringApplicationShutdownHook] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Stopped.
+2026-04-05 15:48:54.540 [SpringApplicationShutdownHook] INFO  o.a.e.impl.asyncexecutor.DefaultAsyncJobExecutor-Shutting down the default async job executor [org.activiti.spring.SpringAsyncExecutor].
+2026-04-05 15:48:54.540 [activiti-acquire-async-jobs] INFO  o.a.e.i.asyncexecutor.AcquireAsyncJobsDueRunnable-{} stopped async job due acquisition
+2026-04-05 15:48:54.540 [activiti-reset-expired-jobs] INFO  o.a.e.impl.asyncexecutor.ResetExpiredJobsRunnable-{} stopped resetting expired jobs
+2026-04-05 15:48:54.541 [activiti-acquire-timer-jobs] INFO  o.a.e.impl.asyncexecutor.AcquireTimerJobsRunnable-{} stopped async job due acquisition
+2026-04-05 15:48:54.600 [SpringApplicationShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource-{dataSource-1} closing ...
+2026-04-05 15:48:54.604 [SpringApplicationShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource-{dataSource-1} closed
+2026-04-05 15:49:00.500 [background-preinit] INFO  org.hibernate.validator.internal.util.Version-HV000001: Hibernate Validator 6.2.5.Final
+2026-04-05 15:49:00.508 [main] INFO  com.kyl.KylApplication-Starting KylApplication using Java 11.0.30 on LAPTOP-C99K21I1 with PID 16940 (D:\kyl-project\kyl\kyl-web\target\classes started by 联想 in D:\kyl-project\kyl)
+2026-04-05 15:49:00.510 [main] INFO  com.kyl.KylApplication-No active profile set, falling back to 1 default profile: "default"
+2026-04-05 15:49:01.430 [main] INFO  o.s.d.r.config.RepositoryConfigurationDelegate-Multiple Spring Data modules found, entering strict repository configuration mode
+2026-04-05 15:49:01.431 [main] INFO  o.s.d.r.config.RepositoryConfigurationDelegate-Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-04-05 15:49:01.456 [main] INFO  o.s.d.r.config.RepositoryConfigurationDelegate-Finished Spring Data repository scanning in 17 ms. Found 0 Redis repository interfaces.
+2026-04-05 15:49:01.532 [main] DEBUG org.apache.ibatis.logging.LogFactory-Logging initialized using 'class org.apache.ibatis.logging.slf4j.Slf4jImpl' adapter.
+2026-04-05 15:49:01.722 [main] INFO  o.s.c.s.PostProcessorRegistrationDelegate$BeanPostProcessorChecker-Bean 'org.activiti.spring.boot.ActivitiMethodSecurityAutoConfiguration$ActivitiMethodSecurityConfiguration' of type [org.activiti.spring.boot.ActivitiMethodSecurityAutoConfiguration$ActivitiMethodSecurityConfiguration$$EnhancerBySpringCGLIB$$b9c8d238] is not eligible for getting processed by all BeanPostProcessors (for example: not eligible for auto-proxying)
+2026-04-05 15:49:01.897 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer-Tomcat initialized with port(s): 9995 (http)
+2026-04-05 15:49:01.903 [main] INFO  org.apache.coyote.http11.Http11NioProtocol-Initializing ProtocolHandler ["http-nio-9995"]
+2026-04-05 15:49:01.903 [main] INFO  org.apache.catalina.core.StandardService-Starting service [Tomcat]
+2026-04-05 15:49:01.903 [main] INFO  org.apache.catalina.core.StandardEngine-Starting Servlet engine: [Apache Tomcat/9.0.65]
+2026-04-05 15:49:02.067 [main] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring embedded WebApplicationContext
+2026-04-05 15:49:02.068 [main] INFO  o.s.b.w.s.c.ServletWebServerApplicationContext-Root WebApplicationContext: initialization completed in 1425 ms
+2026-04-05 15:49:02.107 [main] INFO  c.a.d.s.b.a.DruidDataSourceAutoConfigure-Init DruidDataSource
+2026-04-05 15:49:02.181 [main] INFO  com.alibaba.druid.pool.DruidDataSource-{dataSource-1} inited
+2026-04-05 15:49:03.807 [main] INFO  org.redisson.Version-Redisson 3.11.2
+2026-04-05 15:49:05.244 [redisson-netty-2-7] INFO  o.r.connection.pool.MasterPubSubConnectionPool-1 connections initialized for 192.168.200.128/192.168.200.128:6379
+2026-04-05 15:49:05.249 [redisson-netty-2-19] INFO  org.redisson.connection.pool.MasterConnectionPool-24 connections initialized for 192.168.200.128/192.168.200.128:6379
+2026-04-05 15:49:05.941 [main] INFO  o.a.engine.impl.cfg.ProcessEngineConfigurationImpl-Found 1 Process Engine Configurators in total:
+2026-04-05 15:49:05.941 [main] INFO  o.a.engine.impl.cfg.ProcessEngineConfigurationImpl-class org.activiti.spring.process.conf.ProcessExtensionsConfiguratorAutoConfiguration$$EnhancerBySpringCGLIB$$46f4825d (priority:10000)
+2026-04-05 15:49:05.941 [main] INFO  o.a.engine.impl.cfg.ProcessEngineConfigurationImpl-Executing beforeInit() of class org.activiti.spring.process.conf.ProcessExtensionsConfiguratorAutoConfiguration$$EnhancerBySpringCGLIB$$46f4825d (priority:10000)
+2026-04-05 15:49:06.323 [main] INFO  o.a.engine.impl.cfg.ProcessEngineConfigurationImpl-Executing configure() of class org.activiti.spring.process.conf.ProcessExtensionsConfiguratorAutoConfiguration$$EnhancerBySpringCGLIB$$46f4825d (priority:10000)
+2026-04-05 15:49:06.368 [main] INFO  org.activiti.engine.impl.ProcessEngineImpl-ProcessEngine default created
+2026-04-05 15:49:06.368 [main] INFO  o.a.e.impl.asyncexecutor.DefaultAsyncJobExecutor-Starting up the default async job executor [org.activiti.spring.SpringAsyncExecutor].
+2026-04-05 15:49:06.369 [Thread-3] INFO  o.a.e.impl.asyncexecutor.AcquireTimerJobsRunnable-{} starting to acquire async jobs due
+2026-04-05 15:49:06.369 [Thread-2] INFO  o.a.e.i.asyncexecutor.AcquireAsyncJobsDueRunnable-{} starting to acquire async jobs due
+2026-04-05 15:49:06.369 [Thread-4] INFO  o.a.e.impl.asyncexecutor.ResetExpiredJobsRunnable-{} starting to reset expired jobs
+2026-04-05 15:49:06.714 [main] INFO  o.s.b.actuate.endpoint.web.EndpointLinksResolver-Exposing 1 endpoint(s) beneath base path '/actuator'
+2026-04-05 15:49:06.769 [main] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping-38 mappings in 'requestMappingHandlerMapping'
+2026-04-05 15:49:06.872 [main] INFO  o.s.security.web.DefaultSecurityFilterChain-Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@5e2abb58, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@943d0c2, org.springframework.security.web.context.SecurityContextPersistenceFilter@528070fe, org.springframework.security.web.header.HeaderWriterFilter@267a0b6a, org.springframework.security.web.authentication.logout.LogoutFilter@eb65fc8, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@53741683, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@52b7a3e1, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@529b8e41, org.springframework.security.web.session.SessionManagementFilter@5e8633da, org.springframework.security.web.access.ExceptionTranslationFilter@4d609cc3, org.springframework.security.web.access.intercept.AuthorizationFilter@7f794b0f]
+2026-04-05 15:49:06.944 [main] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerAdapter-ControllerAdvice beans: 0 @ModelAttribute, 0 @InitBinder, 1 RequestBodyAdvice, 1 ResponseBodyAdvice
+2026-04-05 15:49:06.970 [main] DEBUG o.s.web.servlet.handler.SimpleUrlHandlerMapping-Patterns [/swagger-ui/] in 'viewControllerHandlerMapping'
+2026-04-05 15:49:06.985 [main] DEBUG o.s.web.servlet.handler.SimpleUrlHandlerMapping-Patterns [/webjars/**, /**, /swagger-ui.html, /doc.html, /swagger-ui/**] in 'resourceHandlerMapping'
+2026-04-05 15:49:06.990 [main] DEBUG o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver-ControllerAdvice beans: 1 @ExceptionHandler, 1 ResponseBodyAdvice
+2026-04-05 15:49:07.007 [main] INFO  c.b.m.e.spring.MybatisPlusApplicationContextAware-Register ApplicationContext instances org.springframework.boot.web.servlet.context.AnnotationConfigServletWebServerApplicationContext@3f3c7bdb
+2026-04-05 15:49:07.470 [main] INFO  org.apache.coyote.http11.Http11NioProtocol-Starting ProtocolHandler ["http-nio-9995"]
+2026-04-05 15:49:07.477 [main] INFO  o.s.boot.web.embedded.tomcat.TomcatWebServer-Tomcat started on port(s): 9995 (http) with context path ''
+2026-04-05 15:49:07.808 [main] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Starting...
+2026-04-05 15:49:07.879 [main] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Started.
+2026-04-05 15:49:07.880 [main] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Starting...
+2026-04-05 15:49:07.891 [main] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Started.
+2026-04-05 15:49:07.901 [main] INFO  com.kyl.KylApplication-Started KylApplication in 7.596 seconds (JVM running for 8.768)
+2026-04-05 15:49:09.080 [RMI TCP Connection(2)-26.205.83.33] INFO  o.a.c.core.ContainerBase.[Tomcat].[localhost].[/]-Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-04-05 15:49:09.080 [RMI TCP Connection(2)-26.205.83.33] INFO  org.springframework.web.servlet.DispatcherServlet-Initializing Servlet 'dispatcherServlet'
+2026-04-05 15:49:09.080 [RMI TCP Connection(2)-26.205.83.33] DEBUG org.springframework.web.servlet.DispatcherServlet-Detected StandardServletMultipartResolver
+2026-04-05 15:49:09.080 [RMI TCP Connection(2)-26.205.83.33] DEBUG org.springframework.web.servlet.DispatcherServlet-Detected AcceptHeaderLocaleResolver
+2026-04-05 15:49:09.080 [RMI TCP Connection(2)-26.205.83.33] DEBUG org.springframework.web.servlet.DispatcherServlet-Detected FixedThemeResolver
+2026-04-05 15:49:09.082 [RMI TCP Connection(2)-26.205.83.33] DEBUG org.springframework.web.servlet.DispatcherServlet-Detected org.springframework.web.servlet.view.DefaultRequestToViewNameTranslator@c336fe8
+2026-04-05 15:49:09.082 [RMI TCP Connection(2)-26.205.83.33] DEBUG org.springframework.web.servlet.DispatcherServlet-Detected org.springframework.web.servlet.support.SessionFlashMapManager@2c2baf8f
+2026-04-05 15:49:09.082 [RMI TCP Connection(2)-26.205.83.33] DEBUG org.springframework.web.servlet.DispatcherServlet-enableLoggingRequestDetails='false': request parameters and headers will be masked to prevent unsafe logging of potentially sensitive data
+2026-04-05 15:49:09.082 [RMI TCP Connection(2)-26.205.83.33] INFO  org.springframework.web.servlet.DispatcherServlet-Completed initialization in 2 ms
+2026-04-05 15:49:16.226 [http-nio-9995-exec-1] DEBUG org.springframework.web.servlet.DispatcherServlet-GET "/doc.html", parameters={}
+2026-04-05 15:49:16.231 [http-nio-9995-exec-1] DEBUG o.s.web.servlet.handler.SimpleUrlHandlerMapping-Mapped to ResourceHttpRequestHandler [classpath [META-INF/resources/]]
+2026-04-05 15:49:16.234 [http-nio-9995-exec-1] DEBUG org.springframework.web.servlet.DispatcherServlet-Completed 304 NOT_MODIFIED
+2026-04-05 15:49:16.446 [http-nio-9995-exec-3] INFO  com.kyl.security.JwtAuthorizationManager-用户请求路径为：GET/favicon.ico
+2026-04-05 15:49:16.446 [http-nio-9995-exec-3] INFO  com.kyl.security.JwtAuthorizationManager-用户请求的token为：null
+2026-04-05 15:49:16.455 [http-nio-9995-exec-3] INFO  com.kyl.security.JwtAuthorizationManager-用户请求路径为：null/cp/error
+2026-04-05 15:49:16.456 [http-nio-9995-exec-3] INFO  com.kyl.security.JwtAuthorizationManager-用户请求的token为：null
+2026-04-05 15:49:16.473 [http-nio-9995-exec-8] DEBUG org.springframework.web.servlet.DispatcherServlet-GET "/swagger-resources", parameters={}
+2026-04-05 15:49:16.474 [http-nio-9995-exec-8] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping-Mapped to springfox.documentation.swagger.web.ApiResourceController#swaggerResources()
+2026-04-05 15:49:16.488 [http-nio-9995-exec-8] DEBUG o.s.w.s.m.m.annotation.HttpEntityMethodProcessor-Using 'application/json', given [application/json, text/plain, */*] and supported [application/json]
+2026-04-05 15:49:16.489 [http-nio-9995-exec-8] DEBUG o.s.w.s.m.m.annotation.HttpEntityMethodProcessor-Writing [[springfox.documentation.swagger.web.SwaggerResource@38494189]]
+2026-04-05 15:49:16.505 [http-nio-9995-exec-8] DEBUG org.springframework.web.servlet.DispatcherServlet-Completed 200 OK
+2026-04-05 15:49:16.510 [http-nio-9995-exec-2] DEBUG org.springframework.web.servlet.DispatcherServlet-GET "/v2/api-docs", parameters={}
+2026-04-05 15:49:16.510 [http-nio-9995-exec-2] DEBUG o.s.w.s.m.m.a.RequestMappingHandlerMapping-Mapped to springfox.documentation.swagger2.web.Swagger2ControllerWebMvc#getDocumentation(String, HttpServletRequest)
+2026-04-05 15:49:16.663 [http-nio-9995-exec-2] DEBUG o.s.w.s.m.m.annotation.HttpEntityMethodProcessor-Using 'application/json', given [application/json, text/plain, */*] and supported [application/json, application/hal+json]
+2026-04-05 15:49:16.664 [http-nio-9995-exec-2] DEBUG o.s.w.s.m.m.annotation.HttpEntityMethodProcessor-Writing [springfox.documentation.spring.web.json.Json@78dd4d86]
+2026-04-05 15:49:16.668 [http-nio-9995-exec-2] DEBUG org.springframework.web.servlet.DispatcherServlet-Completed 200 OK
+2026-04-05 15:49:24.124 [http-nio-9995-exec-4] INFO  com.kyl.security.JwtAuthorizationManager-用户请求路径为：GET/favicon.ico
+2026-04-05 15:49:24.124 [http-nio-9995-exec-4] INFO  com.kyl.security.JwtAuthorizationManager-用户请求的token为：null
+2026-04-05 15:49:24.124 [http-nio-9995-exec-4] INFO  com.kyl.security.JwtAuthorizationManager-用户请求路径为：null/cp/error
+2026-04-05 15:49:24.125 [http-nio-9995-exec-4] INFO  com.kyl.security.JwtAuthorizationManager-用户请求的token为：null
+2026-04-05 15:49:56.435 [SpringApplicationShutdownHook] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Stopping...
+2026-04-05 15:49:56.435 [SpringApplicationShutdownHook] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Stopped.
+2026-04-05 15:49:56.435 [SpringApplicationShutdownHook] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Stopping...
+2026-04-05 15:49:56.435 [SpringApplicationShutdownHook] INFO  org.activiti.spring.AbstractActivitiSmartLifeCycle-Stopped.
+2026-04-05 15:49:56.924 [SpringApplicationShutdownHook] INFO  o.a.e.impl.asyncexecutor.DefaultAsyncJobExecutor-Shutting down the default async job executor [org.activiti.spring.SpringAsyncExecutor].
+2026-04-05 15:49:56.924 [activiti-reset-expired-jobs] INFO  o.a.e.impl.asyncexecutor.ResetExpiredJobsRunnable-{} stopped resetting expired jobs
+2026-04-05 15:49:56.924 [activiti-acquire-async-jobs] INFO  o.a.e.i.asyncexecutor.AcquireAsyncJobsDueRunnable-{} stopped async job due acquisition
+2026-04-05 15:49:56.925 [activiti-acquire-timer-jobs] INFO  o.a.e.impl.asyncexecutor.AcquireTimerJobsRunnable-{} stopped async job due acquisition
+2026-04-05 15:49:56.957 [SpringApplicationShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource-{dataSource-1} closing ...
+2026-04-05 15:49:56.960 [SpringApplicationShutdownHook] INFO  com.alibaba.druid.pool.DruidDataSource-{dataSource-1} closed
