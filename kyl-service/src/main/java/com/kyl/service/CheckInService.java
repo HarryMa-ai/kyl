@@ -5,6 +5,7 @@ import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
+import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.kyl.base.ResponseResult;
 import com.kyl.constant.AccreditationRecordConstant;
 import com.kyl.constant.RetreatConstant;
@@ -21,6 +22,7 @@ import com.kyl.utils.BeanConv;
 import com.kyl.utils.CodeUtil;
 import com.kyl.utils.ObjectUtil;
 import com.kyl.utils.UserThreadLocal;
+import com.kyl.vo.CheckInVo;
 import com.kyl.vo.RecordVo;
 import org.activiti.engine.RepositoryService;
 import org.activiti.engine.RuntimeService;
@@ -47,7 +49,7 @@ import static org.activiti.api.process.model.builders.ProcessPayloadBuilder.setV
  * @create 2026/3/22
  */
 @Service
-public class CheckInService {
+public class CheckInService{
     @Autowired
     private ElderMapper elderMapper;
     @Autowired
@@ -230,5 +232,10 @@ public class CheckInService {
                 variables
         );
         return processInstance;
+    }
+
+    public CheckInVo selectCheckInById(String id){
+        CheckIn checkIn = checkInMapper.selectCheckInById(Long.parseLong(id));
+        return BeanConv.toBean(checkIn, CheckInVo.class);
     }
 }

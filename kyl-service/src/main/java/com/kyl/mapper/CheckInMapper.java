@@ -46,4 +46,6 @@ public interface CheckInMapper {
      * @return 入住申请记录列表
      */
     List<CheckIn> selectCheckInList(CheckIn checkIn);
+
+    CheckIn selectCheckInByCode(String code);
 }

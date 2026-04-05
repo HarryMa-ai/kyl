@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.kyl.mapper.ActFlowCommMapper">
+
+    <!-- 根据 业务ID + 审批类型 查询审批记录集合 -->
+    <select id="findApprovalRecords" resultType="com.kyl.entity.AccreditationRecord">
+        SELECT
+            id,
+            opinion,
+            type,
+            approver_id,
+            approver_name,
+            approver_name_role,
+            next_approver_id,
+            next_approver,
+            next_approver_role,
+            bussniess_id,
+            current_step,
+            next_step,
+            audit_status,
+            step_no,
+            create_time,
+            update_time,
+            create_by,
+            update_by,
+            handle_type
+        FROM accraditation_record
+        WHERE bussniess_id = #{businessId}
+          AND type = #{taskType}
+        ORDER BY create_time ASC
+    </select>
+
+</mapper>

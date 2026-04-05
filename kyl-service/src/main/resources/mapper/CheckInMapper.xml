@@ -57,7 +57,7 @@
     <select id="selectCheckInById" parameterType="java.lang.Long" resultType="com.kyl.entity.CheckIn">
         SELECT <include refid="Base_Column_List"/>
         FROM check_in
-        WHERE id = #{id}
+        WHERE applicatId = #{id}
     </select>
 
     <!-- 根据老人ID查询入住申请记录 -->
@@ -104,5 +104,9 @@
         </where>
         ORDER BY create_time DESC
     </select>
+    <select id="selectCheckInByCode" resultType="com.kyl.entity.CheckIn">
+        SELECT * FROM check_in WHERE check_in_code = #{checkInCode}
+    </select>
+
 
 </mapper>
