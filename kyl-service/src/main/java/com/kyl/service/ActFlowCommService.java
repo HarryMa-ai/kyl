@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 
+import javax.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -57,9 +58,7 @@ public class ActFlowCommService extends ServiceImpl<TaskMapper, Task>{
         return actFlowCommMapper.findApprovalRecords(businessId, taskType);
     }
     public void completeProcess(String taskId,
-                                String assigneeId,
-                                Integer result,
-                                String comment,
+                                Long assigneeId,
                                 Map<String, Object> variables) {
         // 1. 查询任务是否存在
         org.activiti.engine.task.Task task = taskService.createTaskQuery()
@@ -79,13 +78,12 @@ public class ActFlowCommService extends ServiceImpl<TaskMapper, Task>{
         if (variables == null) {
             variables = new HashMap<>();
         }
-        variables.put("auditStatus", result); // 使用传入的result作为审核状态
-        variables.put("approver", assigneeId); // 使用传入的assigneeId作为审批人
-        variables.put("comment", comment); // 添加审批意见
 
         // 4. 完成任务
         taskService.complete(taskId, variables);
     }
+
+
 
     /**
      * 获取下一步任务的处理人ID
@@ -93,7 +91,7 @@ public class ActFlowCommService extends ServiceImpl<TaskMapper, Task>{
      * @param businessKey 业务标识（格式：流程定义键:业务ID）
      * @return 下一步任务的处理人ID，如果没有找到则返回null
      */
-    public Long getNextAssignee(String processKey, String businessKey) {
+    public Long getNextAssignee(String processKey, String businessKey, @NotNull Integer ops) {
         // 1. 查询当前任务
         org.activiti.engine.task.Task currentTask = taskService.createTaskQuery()
                 .processDefinitionKey(processKey)
@@ -104,21 +102,50 @@ public class ActFlowCommService extends ServiceImpl<TaskMapper, Task>{
             return null;
         }
 
-        // 2. 完成任务以推进流程
-        taskService.complete(currentTask.getId());
+        // 2. 获取流程变量里预先设置的办理人
+        String nextAssigneeStr = null;
+        String taskDefKey = currentTask.getTaskDefinitionKey();
 
-        // 3. 查询下一步任务
-        org.activiti.engine.task.Task nextTask = taskService.createTaskQuery()
-                .processDefinitionKey(processKey)
-                .processInstanceBusinessKey(businessKey)
-                .singleResult();
+        switch (taskDefKey) {
+            // 发起申请 → 评估人 assignee1
+            case "Activity_1jub5re":
+                nextAssigneeStr = (String) taskService.getVariable(currentTask.getId(), "assignee1");
+                break;
 
-        if (nextTask == null) {
-            return null;
+            // 评估 → 副院长审批 assignee2
+            case "Activity_0p8tm8u":
+                nextAssigneeStr = (String) taskService.getVariable(currentTask.getId(), "assignee2");
+                break;
+
+            // 副院长审批 → 根据 ops 判断
+            case "Activity_1ty9y2s":
+                if (ops == -1) {
+                    throw new RuntimeException("副院长审批必须传入 ops 参数");
+                }
+                if (ops == 1) { // 通过 → 入住选配 assignee3
+                    nextAssigneeStr = (String) taskService.getVariable(currentTask.getId(), "assignee3");
+                } else if (ops == 3) { // 驳回 → 发起人 assignee0
+                    nextAssigneeStr = (String) taskService.getVariable(currentTask.getId(), "assignee0");
+                }
+                break;
+
+            // 入住选配 → 签约办理 assignee4
+            case "Activity_19dq5v9":
+                nextAssigneeStr = (String) taskService.getVariable(currentTask.getId(), "assignee4");
+                break;
+
+            // 签约办理 → 结束
+            case "Activity_1qvscc0":
+                nextAssigneeStr = null;
+                break;
         }
 
-        // 4. 返回下一步任务的处理人ID
-        return Long.parseLong(nextTask.getAssignee());
+        // 3. 转 Long 返回
+        if (nextAssigneeStr == null || nextAssigneeStr.isEmpty()) {
+            return null;
+        }
+        return Long.parseLong(nextAssigneeStr);
     }
+
 
 }

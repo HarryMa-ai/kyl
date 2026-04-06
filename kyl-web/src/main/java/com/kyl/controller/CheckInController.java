@@ -28,6 +28,7 @@ import io.swagger.annotations.ApiParam;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -138,18 +139,19 @@ public class CheckInController {
         String subject = UserThreadLocal.getSubject();
         User user = JSONUtil.toBean(subject, User.class);
         //3. **完成流程任务**：调用流程服务 `actFlowCommService.completeProcess` 方法，完成与当前 `checkInDto` 中 `taskId` 关联的流程任务。传入的参数表明任务由当前用户完成，处理结果为“通过”（参数 `1`），不设置新的流程变量。
-        String taskId = checkInDto.getTaskId();
+        HashMap<String, Object> variables = new HashMap<>();
+        variables.put("comment", "评估完成");
+        variables.put("assignee", user.getId());
         actFlowCommService.completeProcess(
                 checkInDto.getTaskId(),       // 任务ID
-                user.getId().toString(),      // 当前处理人ID
-                1,                           // 审批结果：1=通过
-                "同意评估",                   // 审批意见
+                user.getId(),      // 当前处理人ID
                 null                         // 流程变量（无需则传null）
         );
         //4. **获取下一步处理人**：根据流程定义键（"checkIn-new"）和业务标识（"checkIn-new:" + 入住单ID），调用流程服务获取下一步任务的处理人ID（`nextAssignee`）。
         Long nextAssignee = actFlowCommService.getNextAssignee(
                 "checkIn-new",               // 流程定义键
-                "checkIn-new:" + checkIn.getId() // 业务标识
+                "checkIn-new:" + checkIn.getId(),// 业务标识
+                -1
         );
   /*
     5. **记录审批操作**：调用 `getRecordVo` 方法，构建一个操作记录对象 `RecordVo`。该记录包含以下关键信息：
@@ -175,6 +177,49 @@ public class CheckInController {
         //6. **保存操作记录**：将构建好的 `RecordVo` 对象通过 `accraditationRecordService.insert` 方法持久化到数据库，形成一条审批历史。
         accraditationRecordService.insert(recordVo);
         //7. **返回结果**：操作成功后，返回一个成功的 `ResponseResult` 响应。
+        return ResponseResult.success();
+    }
+
+    @PutMapping("/submit")
+    @ApiOperation(value = "同意")
+    public ResponseResult submitCheckIn(
+            @RequestParam @ApiParam(value = "入住Id") Long id,
+            @RequestParam @ApiParam(value = "审批意见") String message,
+            @RequestParam @ApiParam(value = "任务Id") String taskId) {
+        //1.获取并更新入住单状态：根据传入的入住单ID id，从数据库查询对应的 CheckIn记录。将其流程状态 flowStatus更新为“配置”状态（CheckIn.FlowStatus.CONFIG.getCode()），并更新数据库。
+        CheckIn checkIn = checkInMapper.selectCheckInById(id);
+        checkIn.setFlowStatus(CheckIn.FlowStatus.CONFIG.getCode());
+        checkInMapper.updateCheckInById(checkIn);
+        //2.获取当前操作用户：从当前线程的本地变量中获取用户主题信息 subject，并将其反序列化为 User对象，以确认执行“同意”操作的用户身份。
+        String subject = UserThreadLocal.getSubject();
+        User user = JSONUtil.toBean(subject, User.class);
+        //3.完成审批流程任务：调用流程服务 actFlowCommService.completeProcess方法，完成与传入参数 taskId关联的当前流程任务。这标志着“院长审批”环节结束，流程将根据定义推进。传入的参数表示任务由当前用户完成，处理结果为“同意”（参数1），不设置新的流程变量。
+        HashMap<String, Object> variables = new HashMap<>();
+        variables.put("ops", 1);
+        variables.put("comment", "同意入住申请");
+        actFlowCommService.completeProcess(taskId, user.getId(), variables);
+        //4.确定下一步处理人：为了记录操作历史，需要明确下一步的处理环节和责任人。代码重新查询了一次入住单（此处查询checkIn1可能是为了获取最新数据，但直接使用已更新的checkIn对象中的applicatId理论上也可行），从中取出申请人ID (applicatId)，并将其指定为下一步“养老顾问处理-入住配置”环节的处理人(userId)。
+        Long nextAssignee = actFlowCommService.getNextAssignee("checkIn", id.toString(), 1);
+        Long applicatId = checkIn.getApplicatId();
+        //5.记录审批操作历史：调用 getRecordVo方法，构建一个审批记录对象 RecordVo。该记录包含以下关键信息：
+        RecordVo recordVo = new RecordVo();
+        //6.关联业务与操作人：当前入住单和操作用户。
+        recordVo.setId(id);
+        recordVo.setUserId(applicatId);
+        //7.操作结果：审核状态为“通过”。
+        recordVo.setStatus(AccreditationRecordConstant.AUDIT_STATUS_PASS.code);
+        //8.审批意见：使用传入的 message参数。
+        recordVo.setOption(message);
+        //9.环节描述：明确本环节为“院长处理-入住审批”，下一环节为“养老顾问处理-入住配置”。
+        recordVo.setStep("院长处理-入住审批");
+        recordVo.setNextStep("养老顾问处理-入住配置");
+        //10.指定下一步处理人：即上一步获取的申请人ID (userId)。
+        recordVo.setNextAssignee(nextAssignee);
+        //11.记录类型：标记为“审批”类型。
+        recordVo.setHandleType(AccreditationRecordConstant.RECORD_HANDLE_TYPE_AUDIT.code);
+        //12.保存操作记录：将构建好的 RecordVo对象通过服务保存到数据库，形成一条完整的审批历史。
+        accraditationRecordService.insert(recordVo);
+        //13.返回结果：操作全部成功后，返回一个表示操作成功的响应。
         return ResponseResult.success();
     }
 }
