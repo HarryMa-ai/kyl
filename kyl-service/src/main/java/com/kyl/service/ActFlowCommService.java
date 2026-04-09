@@ -10,6 +10,7 @@ import com.kyl.mapper.TaskMapper;
 import org.activiti.engine.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.RequestParam;
 
 
 import javax.validation.constraints.NotNull;
@@ -91,7 +92,7 @@ public class ActFlowCommService extends ServiceImpl<TaskMapper, Task>{
      * @param businessKey 业务标识（格式：流程定义键:业务ID）
      * @return 下一步任务的处理人ID，如果没有找到则返回null
      */
-    public Long getNextAssignee(String processKey, String businessKey, @NotNull Integer ops) {
+    public Long getNextAssignee(String processKey, String businessKey, Integer ops) {
         // 1. 查询当前任务
         org.activiti.engine.task.Task currentTask = taskService.createTaskQuery()
                 .processDefinitionKey(processKey)
