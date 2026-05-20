@@ -47,7 +47,6 @@ public class PendingTasksService {
             taskInstanceQuery.taskAssignee(pendingTasksDto.getAssigneeId().toString());//指定处理人
         } else {
             taskInstanceQuery.taskNameLike("%处理");  //模糊查询
-            taskInstanceQuery.taskAssignee(pendingTasksDto.getAssigneeId().toString());//指定处理人
         }
         //根据时间范围查询
         if (ObjectUtils.isNotEmpty(pendingTasksDto.getStartTime())&&ObjectUtils.isNotEmpty(pendingTasksDto.getEndTime())){
@@ -74,7 +73,7 @@ public class PendingTasksService {
         List<HistoricTaskInstance> taskInstanceList = taskInstanceQuery
                 .includeTaskLocalVariables()    //获取任务变量
                 .orderByHistoricTaskInstanceStartTime().desc()//按照任务开始时间倒序
-                .listPage((pendingTasksDto.getPageNum() - 1 * pendingTasksDto.getPageSize()), //分页
+                .listPage(((pendingTasksDto.getPageNum() - 1) * pendingTasksDto.getPageSize()), //分页
                         pendingTasksDto.getPageSize()   //每页条数
                 );
 

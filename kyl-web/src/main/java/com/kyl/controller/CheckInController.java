@@ -5,6 +5,8 @@ import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.json.JSONObject;
 import cn.hutool.json.JSONUtil;
 import com.kyl.base.ResponseResult;
+import com.kyl.websocket.WebSocketMessage;
+import com.kyl.websocket.WebSocketSessionManager;
 import com.kyl.constant.AccreditationRecordConstant;
 import com.kyl.dto.CheckInDto;
 import com.kyl.dto.ElderDto;
@@ -29,6 +31,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * @author WanJl
@@ -49,6 +52,8 @@ public class CheckInController {
     private ActFlowCommService actFlowCommService;
     @Autowired
     private AccreditationRecordService accraditationRecordService;
+    @Autowired
+    private WebSocketSessionManager sessionManager;
     /**
      * 创建入住申请
      * @return 统一响应结果
@@ -175,7 +180,16 @@ public class CheckInController {
         recordVo.setHandleType(AccreditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED.code);
         //6. **保存操作记录**：将构建好的 `RecordVo` 对象通过 `accraditationRecordService.insert` 方法持久化到数据库，形成一条审批历史。
         accraditationRecordService.insert(recordVo);
-        //7. **返回结果**：操作成功后，返回一个成功的 `ResponseResult` 响应。
+        //7. **WebSocket 推送**: 通知下一步处理人
+        if (nextAssignee != null) {
+            sessionManager.sendToUser(nextAssignee.toString(),
+                    WebSocketMessage.checkinStatus(Map.of(
+                            "title", checkIn.getTitle(),
+                            "step", "入住评估",
+                            "status", "待审批"
+                    )));
+        }
+        //8. **返回结果**：操作成功后，返回一个成功的 `ResponseResult` 响应。
         return ResponseResult.success();
     }
 
@@ -218,7 +232,14 @@ public class CheckInController {
         recordVo.setHandleType(AccreditationRecordConstant.RECORD_HANDLE_TYPE_AUDIT.code);
         //12.保存操作记录：将构建好的 RecordVo对象通过服务保存到数据库，形成一条完整的审批历史。
         accraditationRecordService.insert(recordVo);
-        //13.返回结果：操作全部成功后，返回一个表示操作成功的响应。
+        //13.WebSocket 推送: 通知申请人审批结果
+        sessionManager.sendToUser(applicatId.toString(),
+                WebSocketMessage.checkinStatus(Map.of(
+                        "title", checkIn.getTitle(),
+                        "step", "院长审批",
+                        "status", "审批通过"
+                )));
+        //14.返回结果：操作全部成功后，返回一个表示操作成功的响应。
         return ResponseResult.success();
     }
 
@@ -268,7 +289,15 @@ public class CheckInController {
         recordVo.setHandleType(AccreditationRecordConstant.RECORD_HANDLE_TYPE_PROCESSED.code);
         //12.保存操作记录：将构建好的 RecordVo对象通过服务保存到数据库，形成一条完整的审批历史。
         accraditationRecordService.insert(recordVo);
-        //13.返回结果：操作全部成功后，返回一个表示操作成功的响应。
+        //13.WebSocket 推送: 通知申请人审批结果（拒绝）
+        sessionManager.sendToUser(applicatId.toString(),
+                WebSocketMessage.checkinStatus(Map.of(
+                        "title", checkIn.getTitle(),
+                        "step", "院长审批",
+                        "status", "审批拒绝",
+                        "reason", message
+                )));
+        //14.返回结果：操作全部成功后，返回一个表示操作成功的响应。
         return ResponseResult.success();
     }
 }

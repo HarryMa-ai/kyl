@@ -1,2 +1,5 @@
 com\kyl\controller\NursingLevelController.class
+com\kyl\controller\PendingTasksController.class
 com\kyl\KylApplication.class
+com\kyl\controller\ApplicationsController.class
+com\kyl\controller\CheckInController.class

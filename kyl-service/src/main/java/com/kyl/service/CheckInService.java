@@ -34,6 +34,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
+import org.springframework.transaction.annotation.Transactional;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,7 +60,7 @@ public class CheckInService{
     @Autowired
     private TaskService taskService;
     @Autowired
-    private RedisTemplate redisTemplate;
+    private RedisTemplate<String, String> redisTemplate;
     @Autowired
     private CheckInMapper checkInMapper;
     @Autowired
@@ -68,11 +69,12 @@ public class CheckInService{
     private UserMapper userMapper;
     @Autowired
     private AccreditationRecordService accreditationRecordService;
-    private static final String CHECK_IN_CODE_PREFIX = null;
+    private static final String CHECK_IN_CODE_PREFIX = "CHECK_IN:";
     /**
      * 创建入住申请
      * @return 统一响应结果
      */
+    @Transactional(rollbackFor = Exception.class)
     public ResponseResult createCheckIn(CheckInDto checkInDto){
         //1、验证状态，如果老人已经发起申请，就不能再次发起
         //获取身份证号
@@ -90,7 +92,7 @@ public class CheckInService{
         JSONObject bean = JSONUtil.parseObj(otherApplyInfo);
         elderDto.setAge(bean.getStr("age"));
         elderDto.setImage(bean.getStr("image"));
-        elderDto.setSex("sex");
+        elderDto.setSex(bean.getStr("sex"));
         elderMapper.insertElder(elderDto);
         //3、保存入住申请信息
         CheckIn checkIn = BeanConv.toBean(checkInDto, CheckIn.class);
@@ -189,7 +191,9 @@ public class CheckInService{
         QueryWrapper<User> queryWrapper1 = new QueryWrapper<>();
         queryWrapper1.eq("dept_no", RetreatConstant.LEGAL_DEPARTMENT);
         List<User> users = userMapper.selectList(queryWrapper1);
-        variables.put("assignee4",users.get(0));
+        if (!CollectionUtils.isEmpty(users)) {
+            variables.put("assignee4", users.get(0));
+        }
         //设置流程类型
         variables.put("processType", 3);
         //设置流程Code

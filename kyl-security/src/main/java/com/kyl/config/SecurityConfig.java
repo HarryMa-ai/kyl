@@ -20,7 +20,7 @@ import static org.springframework.security.config.Customizer.withDefaults;
 
 
 /**
- * @author WanJl
+ * @author R
  * @version 1.0
  * @title SecurityConfig
  * @description SpringSecurity的配置类
