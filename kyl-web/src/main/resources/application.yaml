@@ -40,9 +40,18 @@ spring:
     db-history-used: true # 是否使用历史表
     check-process-definitions: false  # 是否检查流程定义
     deployment-mode: never-fail # 部署模式
-  redis:
-    host: 192.168.200.128
-    port: 6379
+  data:
+    redis:
+      host: 192.168.200.128
+      port: 6379
+
+springdoc:
+  packages-to-scan: com.kyl.controller
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
 
 # MyBatis配置
 mybatis:
@@ -102,10 +111,11 @@ kyl:
         - /security/login
         - /security/logout
         - /doc.html
-        - /*-swagger/**
-        - /swagger-resources
-        - /v2/api-docs
+        - /v3/api-docs/**
+        - /swagger-ui/**
+        - /swagger-ui.html
         - /webjars/**
+        - /customerService/**
         - /common/**
         - /ws/**
       default-password: 123456

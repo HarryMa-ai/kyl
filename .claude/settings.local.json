@@ -9,7 +9,8 @@
       "Bash(cmd //c \"dir /s /b C:\\\\apache-maven*\\\\bin\\\\mvn.cmd 2>nul\")",
       "Bash(export JAVA_HOME=\"C:/Program Files/Java/jdk1.8.0_171\")",
       "Bash(\"/c/Program Files/JetBrains/IntelliJ IDEA Community Edition 2024.3.1.1/plugins/maven/lib/maven3/bin/mvn\" -f \"D:/kyl-project/kyl/pom.xml\" compile -pl kyl-common -q)",
-      "Bash(npx vue-tsc *)"
+      "Bash(npx vue-tsc *)",
+      "Bash(redis-cli -h 192.168.200.128 -p 6379 keys *)"
     ]
   }
 }

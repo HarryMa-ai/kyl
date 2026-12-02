@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: kyi-ai
+  ai:
+    deepseek:
+      api-key: sk-6730ff4b62d04096b9ed19842231f11a
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.7
+  data:
+    redis:
+      host: 192.168.200.128
+      port: 6379
+
+server:
+  port: 9996

@@ -28,7 +28,7 @@ public class PendingTasksService {
     /**
      * Activiti7服务的历史记录服务
      */
-    @Autowired
+    @Autowired(required = false)
     private HistoryService historyService;
     public PageResponse getMyTaskList(PendingTasksDto pendingTasksDto){
         //创建查询条件

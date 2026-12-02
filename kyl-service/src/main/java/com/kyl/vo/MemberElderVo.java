@@ -3,8 +3,7 @@ package com.kyl.vo;
 
 import com.kyl.base.BaseVo;
 import com.kyl.vo.retreat.ElderVo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
@@ -13,31 +12,31 @@ import java.util.List;
  * 客户老人关联实体类
  */
 @Data
-@ApiModel(value = "MemberElderVo对象", description = "客户老人关联实体类")
+@Schema(description = "客户老人关联实体类")
 public class MemberElderVo extends BaseVo {
 
     /**
      * 客户id
      */
-    @ApiModelProperty(value = "客户id")
+    @Schema(description = "客户id")
     private Long memberId;
 
     /**
      * 老人id
      */
-    @ApiModelProperty(value = "老人id")
+    @Schema(description = "老人id")
     private Long elderId;
 
-    @ApiModelProperty(value = "老人")
+    @Schema(description = "老人")
     private ElderVo elderVo;
 
-    @ApiModelProperty(value = "床位")
+    @Schema(description = "床位")
     private BedVo bedVo;
 
-    @ApiModelProperty(value = "房间")
+    @Schema(description = "房间")
     private RoomVo roomVo;
 
-    @ApiModelProperty(value = "绑定的智能设备id列表")
+    @Schema(description = "绑定的智能设备id列表")
     private List<DeviceVo> deviceVos;
 }
 

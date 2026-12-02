@@ -18,9 +18,11 @@ import org.springframework.security.authorization.AuthorizationManager;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.access.intercept.RequestAuthorizationContext;
 import org.springframework.stereotype.Component;
+import org.springframework.util.AntPathMatcher;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
@@ -33,7 +35,7 @@ import java.util.function.Supplier;
  */
 @Slf4j
 @Component
-public class JwtAuthorizationManager  implements AuthorizationManager<RequestAuthorizationContext> {
+public class JwtAuthorizationManager implements AuthorizationManager<RequestAuthorizationContext> {
 
     @Autowired
     private JwtTokenManagerProperties jwtTokenManagerProperties;
@@ -103,8 +105,32 @@ public class JwtAuthorizationManager  implements AuthorizationManager<RequestAut
             redisTemplate.expire(UserCacheConstant.USER_TOKEN+userVo.getUsername(),ttl,TimeUnit.SECONDS);
         }
         //10、判断用户角色权限
-        //......
-
-        return new AuthorizationDecision(true);
+        // 系统管理员（userType=0）拥有所有权限
+        if ("0".equals(userVo.getUserType())) {
+            log.info("系统管理员 {} 访问放行", userVo.getUsername());
+            return new AuthorizationDecision(true);
+        }
+        // 角色标识包含 admin 也视为管理员，拥有所有权限
+        Set<String> roleLabels = userVo.getRoleLabels();
+        if (roleLabels != null && roleLabels.contains("admin")) {
+            log.info("admin角色用户 {} 访问放行", userVo.getUsername());
+            return new AuthorizationDecision(true);
+        }
+        // 获取用户拥有的按钮级权限路径集合
+        Set<String> resourceRequestPaths = userVo.getResourceRequestPaths();
+        log.info("用户 {} 的权限路径：{}", userVo.getUsername(), resourceRequestPaths);
+        if (resourceRequestPaths != null && !resourceRequestPaths.isEmpty()) {
+            AntPathMatcher pathMatcher = new AntPathMatcher();
+            String requestUR = requestAuthorizationContext.getRequest().getRequestURI();
+            for (String requestPath : resourceRequestPaths) {
+                if (pathMatcher.match(requestPath, requestURI)
+                        || pathMatcher.match(requestPath, targetUrl)) {
+                    log.info("用户 {} 权限匹配成功：{} -> {}", userVo.getUsername(), requestPath, targetUrl);
+                    return new AuthorizationDecision(true);
+                }
+            }
+        }
+        log.warn("用户 {} 无权限访问 {}", userVo.getUsername(), targetUrl);
+        return new AuthorizationDecision(false);
     }
 }

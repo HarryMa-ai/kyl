@@ -3,15 +3,14 @@ package com.kyl.dto;
 import com.kyl.entity.AccreditationRecord;
 import com.kyl.entity.RescissionContract;
 import com.kyl.vo.retreat.RetreatBillVo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
  * @author WanJl
  */
 @Data
-@ApiModel(value = "退住DTO", description = "退住数据传输对象")
+@Schema(description = "退住数据传输对象")
 public class RetreatDto {
 
     /**
@@ -26,7 +25,7 @@ public class RetreatDto {
     /**
      * 退住编码
      */
-    @ApiModelProperty(value = "退住编码")
+    @Schema(description = "退住编码")
     private String code;
 
     /**
@@ -35,7 +34,7 @@ public class RetreatDto {
     /**
      * 退住编码
      */
-    @ApiModelProperty(value = "操作人id")
+    @Schema(description = "操作人id")
     private String assigneeId;
 
     /**
@@ -46,12 +45,12 @@ public class RetreatDto {
     /**
      * 退住账单数据
      */
-    @ApiModelProperty(value = "退住账单数据")
+    @Schema(description = "退住账单数据")
     private String billJson;
 
     /**
      * 任务ID
      */
-    @ApiModelProperty(value = "任务ID")
+    @Schema(description = "任务ID")
     private String taskId;
 }

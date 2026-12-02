@@ -1,7 +1,6 @@
 package com.kyl.vo;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
@@ -11,13 +10,13 @@ import lombok.Data;
  * @author WanJl
  */
 @Data
-@ApiModel(value = "登录对象")
+@Schema(description = "登录对象")
 @AllArgsConstructor
 public class LoginVo {
 
-    @ApiModelProperty(value = "JWT token")
+    @Schema(description = "JWT token")
     private String token;
 
-    @ApiModelProperty(value = "昵称")
+    @Schema(description = "昵称")
     private String nickName;
 }

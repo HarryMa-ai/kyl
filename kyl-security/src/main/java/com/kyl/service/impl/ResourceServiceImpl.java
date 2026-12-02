@@ -2,6 +2,7 @@ package com.kyl.service.impl;
 
 
 import cn.hutool.core.collection.CollUtil;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.kyl.constant.SuperConstant;
 import com.kyl.entity.Resource;
@@ -10,6 +11,9 @@ import com.kyl.mapper.ResourceMapper;
 import com.kyl.mapper.RoleMapper;
 import com.kyl.service.ResourceService;
 import com.kyl.service.RoleService;
+import com.kyl.utils.BeanConv;
+import com.kyl.utils.EmptyUtil;
+import com.kyl.utils.NoProcessing;
 import com.kyl.utils.UserThreadLocal;
 import com.kyl.vo.*;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +21,9 @@ import org.assertj.core.util.Lists;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -85,6 +91,7 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
                         .icon(resourceVo.getIcon())
                         .build();
                 menuVo.setMeta(menuMetaVo);
+                menuVo.setResourceType(resourceVo.getResourceType());
                 menuVo.setRedirect("/"+resourceVo.getResourceName());
                 menuVo.setChildren(getChildrenList(resourceVo,resourceVoList,resourceVo.getRequestPath()));  //获取子菜单
                 list.add(menuVo);
@@ -111,6 +118,7 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
                 menuVo.setName(resource.getResourceName());
                 menuVo.setPath(resource.getRequestPath());  //封装请求路径
                 menuVo.setComponent(requestPath+"/"+resource.getRequestPath()); //封装完整请求路径
+                menuVo.setResourceType(resource.getResourceType());
                 MenuMetaVo menuMetaVo = MenuMetaVo.builder()    //封装meta属性对象
                         .title(resource.getResourceName())
                         .icon(resource.getIcon())
@@ -272,6 +280,68 @@ public class ResourceServiceImpl extends ServiceImpl<ResourceMapper, Resource> i
 
         // 4. 返回封装后的TreeVo
         return new TreeVo(rootNodes);
+    }
+
+    @Override
+    public Boolean saveResource(ResourceVo resourceVo) {
+        Resource resource = BeanConv.toBean(resourceVo, Resource.class);
+        resource.setResourceNo(createResourceNo(resource.getParentResourceNo()));
+        resource.setCreateTime(LocalDateTime.now());
+        resource.setUpdateTime(LocalDateTime.now());
+        resource.setCreateBy(UserThreadLocal.getMgtUserId());
+        resource.setUpdateBy(UserThreadLocal.getMgtUserId());
+        resource.setDataState(SuperConstant.DATA_STATE_0);
+        return save(resource);
+    }
+
+    private String createResourceNo(String parentResourceNo) {
+        if (EmptyUtil.isNullOrEmpty(parentResourceNo)) {
+            parentResourceNo = SuperConstant.ROOT_PARENT_ID;
+        }
+        if (NoProcessing.processString(parentResourceNo).length() / 3 == 5) {
+            throw new BaseException("资源层级不能超过4级");
+        }
+        List<ResourceVo> children = resourceMapper.findResourceList();
+        List<ResourceVo> siblingList = new ArrayList<>();
+        for (ResourceVo vo : children) {
+            if (parentResourceNo.equals(vo.getParentResourceNo())) {
+                siblingList.add(vo);
+            }
+        }
+        if (EmptyUtil.isNullOrEmpty(siblingList)) {
+            return NoProcessing.createNo(parentResourceNo, false);
+        } else {
+            Long maxNo = siblingList.stream()
+                    .map(vo -> Long.valueOf(vo.getResourceNo()))
+                    .max(Comparator.comparing(i -> i)).get();
+            return NoProcessing.createNo(String.valueOf(maxNo), true);
+        }
+    }
+
+    @Override
+    public Boolean updateResource(ResourceVo resourceVo) {
+        Resource resource = BeanConv.toBean(resourceVo, Resource.class);
+        resource.setUpdateBy(UserThreadLocal.getMgtUserId());
+        resource.setUpdateTime(LocalDateTime.now());
+        UpdateWrapper<Resource> wrapper = new UpdateWrapper<>();
+        wrapper.eq("resource_no", resourceVo.getResourceNo());
+        return update(resource, wrapper);
+    }
+
+    @Override
+    public Boolean deleteResource(String resourceNo) {
+        UpdateWrapper<Resource> wrapper = new UpdateWrapper<>();
+        wrapper.eq("resource_no", resourceNo);
+        wrapper.set("data_state", SuperConstant.DATA_STATE_1);
+        return update(wrapper);
+    }
+
+    @Override
+    public Boolean updateResourceState(String resourceNo, String dataState) {
+        UpdateWrapper<Resource> wrapper = new UpdateWrapper<>();
+        wrapper.eq("resource_no", resourceNo);
+        wrapper.set("data_state", dataState);
+        return update(wrapper);
     }
 
 

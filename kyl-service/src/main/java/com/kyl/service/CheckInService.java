@@ -53,11 +53,11 @@ import static org.activiti.api.process.model.builders.ProcessPayloadBuilder.setV
 public class CheckInService{
     @Autowired
     private ElderMapper elderMapper;
-    @Autowired
+    @Autowired(required = false)
     private RepositoryService repositoryService;
-    @Autowired
+    @Autowired(required = false)
     private RuntimeService runtimeService;
-    @Autowired
+    @Autowired(required = false)
     private TaskService taskService;
     @Autowired
     private RedisTemplate<String, String> redisTemplate;

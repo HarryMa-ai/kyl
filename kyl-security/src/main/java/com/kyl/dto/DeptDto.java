@@ -1,7 +1,7 @@
 package com.kyl.dto;
 
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,25 +15,25 @@ import java.util.Objects;
 @NoArgsConstructor
 public class DeptDto extends BaseDto {
 
-    @ApiModelProperty(value = "父部门编号")
+    @Schema(description = "父部门编号")
     private String parentDeptNo;
 
-    @ApiModelProperty(value = "部门编号")
+    @Schema(description = "部门编号")
     private String deptNo;
 
-    @ApiModelProperty(value = "部门名称")
+    @Schema(description = "部门名称")
     private String deptName;
 
-    @ApiModelProperty(value = "排序")
+    @Schema(description = "排序")
     private Integer sortNo;
 
-    @ApiModelProperty(value = "负责人Id")
+    @Schema(description = "负责人Id")
     private Long leaderId;
 
-    @ApiModelProperty(value = "是否启用（0:启用，1:禁用）")
+    @Schema(description = "是否启用（0:启用，1:禁用）")
     private String dataState;
 
-    @ApiModelProperty(value = "层级")
+    @Schema(description = "层级")
     private Integer level = 4;
 
     @Builder

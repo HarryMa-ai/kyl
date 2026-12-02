@@ -1,6 +1,6 @@
 package com.kyl.base;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -22,42 +22,42 @@ public class BaseEntity implements Serializable {
      * 主键
      * 唯一标识数据库表中的每一条记录。在大多数情况下，它是一个自增长的数字，用于确保数据的唯一性和完整性。
      */
-    @ApiModelProperty(value = "主键")
+    @Schema(description = "主键")
     public Long id;
 
     /**
      * 创建时间
      * 记录该实体在数据库中首次被创建的时间。使用Java 8的LocalDateTime类来表示日期和时间，精确到纳秒级别。
      */
-    @ApiModelProperty(value = "创建时间")
+    @Schema(description = "创建时间")
     public LocalDateTime createTime;
 
     /**
      * 更新时间
      * 记录该实体在数据库中最后一次被更新的时间。每次实体的属性发生变化并保存到数据库时，该时间会被更新。
      */
-    @ApiModelProperty(value = "更新时间")
+    @Schema(description = "更新时间")
     public LocalDateTime updateTime;
 
     /**
      * 创建人
      * 记录创建该实体的用户的唯一标识。通常是一个用户ID，用于跟踪数据的创建来源。
      */
-    @ApiModelProperty(value = "创建人Id")
+    @Schema(description = "创建人Id")
     private Long createBy;
 
     /**
      * 更新人
      * 记录最后一次更新该实体的用户的唯一标识。用于追踪数据的更新操作由谁发起。
      */
-    @ApiModelProperty(value = "更新人Id")
+    @Schema(description = "更新人Id")
     private Long updateBy;
 
     /**
      * 备注
      * 一个字符串字段，用于存储关于该实体的额外信息或注释。可以包含一些描述性的文本，帮助用户更好地理解实体的内容。
      */
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
     public BaseEntity(Long id) {

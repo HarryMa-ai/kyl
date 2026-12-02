@@ -49,4 +49,24 @@ public interface ResourceService extends IService<Resource> {
      * @return
      */
     TreeVo findDeptListTree();
+
+    /**
+     * 新增资源
+     */
+    Boolean saveResource(ResourceVo resourceVo);
+
+    /**
+     * 修改资源
+     */
+    Boolean updateResource(ResourceVo resourceVo);
+
+    /**
+     * 删除资源（软删除）
+     */
+    Boolean deleteResource(String resourceNo);
+
+    /**
+     * 启用/禁用资源
+     */
+    Boolean updateResourceState(String resourceNo, String dataState);
 }

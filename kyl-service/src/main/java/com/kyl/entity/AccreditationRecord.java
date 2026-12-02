@@ -1,15 +1,14 @@
 package com.kyl.entity;
 
 import com.kyl.base.BaseEntity;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 /**
  * @author WanJl
  */
 @Data
-@ApiModel(value = "审批记录实体类", description = "对应数据库中审批记录实体类表结构")
+@Schema(description = "对应数据库中审批记录实体类表结构")
 public class AccreditationRecord extends BaseEntity {
 
     private Long id;
@@ -17,7 +16,7 @@ public class AccreditationRecord extends BaseEntity {
     /**
      * 审批意见
      */
-    @ApiModelProperty(value = "审批意见")
+    @Schema(description = "审批意见")
     private String opinion;
     /**
      * 审批类型
@@ -25,40 +24,40 @@ public class AccreditationRecord extends BaseEntity {
      * 2:请假
      * 3:入住
      */
-    @ApiModelProperty(value = "审批类型")
+    @Schema(description = "审批类型")
     private Integer type;
     /**
      * 审批人id
      */
-    @ApiModelProperty(value = "审批人id")
+    @Schema(description = "审批人id")
     private Long approverId;
     /**
      * 审批人
      */
-    @ApiModelProperty(value = "审批人")
+    @Schema(description = "审批人")
     private String approverName;
 
     /**
      * 审批人角色
      */
-    @ApiModelProperty(value = "审批人角色")
+    @Schema(description = "审批人角色")
     private String approverNameRole;
 
     /**
      * 业务id
      */
-    @ApiModelProperty(value = "业务id")
+    @Schema(description = "业务id")
     private Long bussniessId;
     /**
      * 当前审核步骤
      */
-    @ApiModelProperty(value = "当前审核步骤")
+    @Schema(description = "当前审核步骤")
     private String currentStep;
 
     /**
      * 下一个审核步骤
      */
-    @ApiModelProperty(value = "当前审核步骤")
+    @Schema(description = "当前审核步骤")
     private String nextStep;
 
     /**
@@ -69,37 +68,37 @@ public class AccreditationRecord extends BaseEntity {
      * 4:撤回
      * 5:撤销
      */
-    @ApiModelProperty(value = "审核状态(1:通过,2:拒绝,3:驳回,4:撤回,5:撤销)")
+    @Schema(description = "审核状态(1:通过,2:拒绝,3:驳回,4:撤回,5:撤销)")
     private Integer auditStatus;
 
     /**
      * 下一个审批人
      */
-    @ApiModelProperty(value = "下一个审批人")
+    @Schema(description = "下一个审批人")
     private String nextApprover;
 
     /**
      * 下一个审批人id
      */
-    @ApiModelProperty(value = "下一个审批人id")
+    @Schema(description = "下一个审批人id")
     private Long nextApproverId;
 
     /**
      * 下一个审批人角色
      */
-    @ApiModelProperty(value = "下一个审批人")
+    @Schema(description = "下一个审批人")
     private String nextApproverRole;
 
     /**
      * 审核步骤（序号，从1开始）
      */
-    @ApiModelProperty(value = "审核步骤（序号，从1开始）")
+    @Schema(description = "审核步骤（序号，从1开始）")
     private Long stepNo;
 
     /**
      * 处理类型（0:已审批，1：已处理）
      */
-    @ApiModelProperty(value = "处理类型（0:已审批，1：已处理）")
+    @Schema(description = "处理类型（0:已审批，1：已处理）")
     private Integer handleType;
 
 }

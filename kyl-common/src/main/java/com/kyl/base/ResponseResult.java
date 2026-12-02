@@ -4,7 +4,7 @@ package com.kyl.base;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.kyl.utils.HttpStatus;
 import com.kyl.utils.StringUtils;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -28,26 +28,26 @@ public class ResponseResult<T> implements Serializable {
     /**
      * 响应返回编码
      */
-    @ApiModelProperty(value = "状态码")
+    @Schema(description = "状态码")
     private int code;
 
     /**
      * 响应返回信息
      */
-    @ApiModelProperty(value = "状态信息")
+    @Schema(description = "状态信息")
     private String msg;
 
     /**
      * 返回结果
      */
-    @ApiModelProperty(value = "返回结果")
+    @Schema(description = "返回结果")
     private T data;
 
     /**
      * 创建时间,处理json的时间参数解析
      */
     @JsonFormat(pattern = "yyyy-MM-dd hh:mm:ss",timezone = "GMT+8")
-    @ApiModelProperty(value = "操作时间")
+    @Schema(description = "操作时间")
     private Date operationTime;
 
     /**

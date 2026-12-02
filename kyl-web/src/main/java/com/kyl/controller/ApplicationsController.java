@@ -9,8 +9,8 @@ import com.kyl.entity.PendingTasks;
 import com.kyl.service.PendingTasksService;
 import com.kyl.utils.BeanConv;
 import com.kyl.utils.UserThreadLocal;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,12 +29,12 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/applications")
-@Api(tags = "申请",description = "申请信息管理")
+@Tag(name = "申请", description = "申请信息管理")
 public class ApplicationsController {
     @Autowired
     private PendingTasksService pendingTasksService;
     @PostMapping("/selectByPage")
-    @ApiOperation(value = "查询申请信息", notes = "根据条件查询申请信息，传入申请信息对象")
+    @Operation(summary = "查询申请信息", description = "根据条件查询申请信息，传入申请信息对象")
     public ResponseResult<List<PendingTasks>> selectByPage(@RequestBody ApplicationsDto applicationsDto){
         //只查询当前的登录人的任务
         Long userId = UserThreadLocal.getMgtUserId();

@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -37,19 +38,12 @@ public class SecurityConfig {
         //要忽略的地址列表
         List<String> ignoreUrl = securityConfigProperties.getIgnoreUrl();
         //配置请求授权规则，允许所有用户访问登录接口
-        http.authorizeHttpRequests()
-                //忽略路径--把要忽略的路径List转换为String类型数组，并且指定长度
-                .antMatchers(ignoreUrl.toArray(new String[ignoreUrl.size()])).permitAll() //放行路径
-                .anyRequest().access(jwtAuthorizationManager);   //设置自定义授权管理器
-
-
-        //关闭session
-        http.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        //关闭缓存
-        http.headers().cacheControl().disable();
-        //禁用CSRF防护
-        http.csrf().disable();
-        //返回
+        http.authorizeHttpRequests(auth -> auth
+                        .requestMatchers(ignoreUrl.toArray(new String[0])).permitAll()
+                        .anyRequest().access(jwtAuthorizationManager))
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .headers(headers -> headers.cacheControl(cache -> cache.disable()))
+                .csrf(AbstractHttpConfigurer::disable);
         return http.build();
     }
 

@@ -23,9 +23,9 @@ import com.kyl.utils.UserThreadLocal;
 import com.kyl.vo.CheckInVo;
 import com.kyl.vo.RecordVo;
 import com.kyl.vo.retreat.TasVo;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiOperation;
-import io.swagger.annotations.ApiParam;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -42,7 +42,7 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/checkIn")
-@Api(tags = "入住申请",description = "入住申请管理")
+@Tag(name = "入住申请", description = "入住申请管理")
 public class CheckInController {
     @Autowired
     private CheckInService checkInService;
@@ -59,9 +59,9 @@ public class CheckInController {
      * @return 统一响应结果
      */
     @PostMapping("/create")
-    @ApiOperation(value = "创建入住申请", notes = "根据入住信息创建入住申请")
+    @Operation(summary = "创建入住申请", description = "根据入住信息创建入住申请")
     public ResponseResult createCheckIn(
-            @RequestBody @ApiParam(value = "入住信息",required = true) CheckInDto checkInDto){
+            @RequestBody @Parameter(description = "入住信息", required = true) CheckInDto checkInDto){
         return checkInService.createCheckIn(checkInDto);
     }
 
@@ -74,10 +74,10 @@ public class CheckInController {
  * @return 统一返回对象<入住表单VO对象>
  */
     @GetMapping
-    public ResponseResult<TasVo> getCheckIn(@RequestParam @ApiParam(value = "入住编码") String code,
-                                     @RequestParam @ApiParam(value = "处理人ID") String assigneeId,
-                                     @RequestParam @ApiParam(value = "流程状态") Integer flowStatus,
-                                     @RequestParam(required = false) @ApiParam(value = "任务Id") String taskId){
+    public ResponseResult<TasVo> getCheckIn(@RequestParam @Parameter(description = "入住编码") String code,
+                                     @RequestParam @Parameter(description = "处理人ID") String assigneeId,
+                                     @RequestParam @Parameter(description = "流程状态") Integer flowStatus,
+                                     @RequestParam(required = false) @Parameter(description = "任务Id") String taskId){
         //1、查询入住单：根据传入的入住单编码 code，从数据库中查询对应的入住信息，并将查询结果 CheckIn对象转换为 CheckInVo视图对象。
         CheckIn checkIn = checkInMapper.selectCheckInByCode(code);
         if(ObjectUtil.isEmpty(checkIn))
@@ -131,8 +131,8 @@ public class CheckInController {
     }
 
     @PostMapping("/")
-    @ApiOperation(value = "评估", notes = "传入入住对象")
-    public ResponseResult review(@RequestBody @ApiParam(value = "入住对象", required = true) CheckInDto checkInDto){
+    @Operation(summary = "评估", description = "传入入住对象")
+    public ResponseResult review(@RequestBody @Parameter(description = "入住对象", required = true) CheckInDto checkInDto){
         //1. **查询并更新入住单**：根据传入的 `CheckInDto` 对象中的 ID，从数据库中查询对应的入住单 `CheckIn`。将入住单的流程状态 `flowStatus` 更新为“审批中”（`CheckIn.FlowStatus.APPROVAL.getCode()`），并将传入的 `CheckInDto` 对象序列化为 JSON 字符串，保存为健康评估数据 `reviewInfo`。最后更新数据库中的入住单记录。
         CheckIn checkIn = checkInMapper.selectCheckInById(checkInDto.getId());
         checkIn.setFlowStatus(CheckIn.FlowStatus.APPROVAL.getCode());
@@ -194,11 +194,11 @@ public class CheckInController {
     }
 
     @PutMapping("/submit")
-    @ApiOperation(value = "同意")
+    @Operation(summary = "同意")
     public ResponseResult submitCheckIn(
-            @RequestParam @ApiParam(value = "入住Id") Long id,
-            @RequestParam @ApiParam(value = "审批意见") String message,
-            @RequestParam @ApiParam(value = "任务Id") String taskId) {
+            @RequestParam @Parameter(description = "入住Id") Long id,
+            @RequestParam @Parameter(description = "审批意见") String message,
+            @RequestParam @Parameter(description = "任务Id") String taskId) {
         //1.获取并更新入住单状态：根据传入的入住单ID id，从数据库查询对应的 CheckIn记录。将其流程状态 flowStatus更新为“配置”状态（CheckIn.FlowStatus.CONFIG.getCode()），并更新数据库。
         CheckIn checkIn = checkInMapper.selectCheckInById(id);
         checkIn.setFlowStatus(CheckIn.FlowStatus.CONFIG.getCode());
@@ -251,11 +251,11 @@ public class CheckInController {
      * @return
      */
     @PutMapping("/reject")
-    @ApiOperation(value = "审核拒绝")
+    @Operation(summary = "审核拒绝")
     public ResponseResult auditReject(
-            @RequestParam @ApiParam(value = "入住Id") Long id,
-            @RequestParam @ApiParam(value = "拒绝原因") String message,
-            @RequestParam @ApiParam(value = "任务Id") String taskId) {
+            @RequestParam @Parameter(description = "入住Id") Long id,
+            @RequestParam @Parameter(description = "拒绝原因") String message,
+            @RequestParam @Parameter(description = "任务Id") String taskId) {
         //1.获取并更新入住单状态：根据传入的入住单ID id，从数据库查询对应的 CheckIn记录。将其流程状态 flowStatus更新为“配置”状态（CheckIn.FlowStatus.CONFIG.getCode()），并更新数据库。
         CheckIn checkIn = checkInMapper.selectCheckInById(id);
         checkIn.setFlowStatus(CheckIn.FlowStatus.CONFIG.getCode());

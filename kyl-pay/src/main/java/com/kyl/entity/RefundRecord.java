@@ -1,7 +1,7 @@
 package com.kyl.entity;
 
 import com.kyl.base.BaseEntity;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -17,37 +17,37 @@ public class RefundRecord extends BaseEntity {
 
     private static final long serialVersionUID = -3998253241655800061L;
 
-    @ApiModelProperty(value = "交易系统订单号【对于三方来说：商户订单】")
+    @Schema(description = "交易系统订单号【对于三方来说：商户订单】")
     private Long tradingOrderNo;
 
-    @ApiModelProperty(value = "业务系统订单号")
+    @Schema(description = "业务系统订单号")
     private Long productOrderNo;
 
-    @ApiModelProperty(value = "本次退款订单号")
+    @Schema(description = "本次退款订单号")
     private Long refundNo;
 
-    @ApiModelProperty(value = "商户号")
+    @Schema(description = "商户号")
     private Long enterpriseId;
 
-    @ApiModelProperty(value = "退款渠道【支付宝、微信、现金】")
+    @Schema(description = "退款渠道【支付宝、微信、现金】")
     private String tradingChannel;
 
-    @ApiModelProperty(value = "退款状态")
+    @Schema(description = "退款状态")
     private Integer refundStatus;
 
-    @ApiModelProperty(value = "返回编码")
+    @Schema(description = "返回编码")
     private String refundCode;
 
-    @ApiModelProperty(value = "返回信息")
+    @Schema(description = "返回信息")
     private String refundMsg;
 
-    @ApiModelProperty(value = "备注【订单门店，桌台信息】")
+    @Schema(description = "备注【订单门店，桌台信息】")
     private String memo;
 
-    @ApiModelProperty(value = "本次退款金额")
+    @Schema(description = "本次退款金额")
     private BigDecimal refundAmount;
 
-    @ApiModelProperty(value = "原订单金额")
+    @Schema(description = "原订单金额")
     private BigDecimal total;
 
     private String dataState;

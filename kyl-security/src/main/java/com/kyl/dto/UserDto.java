@@ -1,7 +1,7 @@
 package com.kyl.dto;
 
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,49 +15,49 @@ import java.util.Set;
 @NoArgsConstructor
 public class UserDto extends BaseDto {
 
-    @ApiModelProperty(value = "用户账号")
+    @Schema(description = "用户账号")
     private String username;
 
-    @ApiModelProperty(value = "是否启用（0:启用，1:禁用）")
+    @Schema(description = "是否启用（0:启用，1:禁用）")
     private String dataState;
 
-    @ApiModelProperty(value = "用户邮箱")
+    @Schema(description = "用户邮箱")
     private String email;
 
-    @ApiModelProperty(value = "用户昵称")
+    @Schema(description = "用户昵称")
     private String nickName;
 
-    @ApiModelProperty(value = "用户职位")
+    @Schema(description = "用户职位")
     private String post;
 
-    @ApiModelProperty(value = "用户部门")
+    @Schema(description = "用户部门")
     private String dept;
 
-    @ApiModelProperty(value = "真实姓名")
+    @Schema(description = "真实姓名")
     private String realName;
 
-    @ApiModelProperty(value = "手机号码")
+    @Schema(description = "手机号码")
     private String mobile;
 
-    @ApiModelProperty(value = "用户性别（0男 1女 2未知）")
+    @Schema(description = "用户性别（0男 1女 2未知）")
     private String sex;
 
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
-    @ApiModelProperty(value = "选中节点")
+    @Schema(description = "选中节点")
     private String[] checkedIds;
 
-    @ApiModelProperty(value = "查询用户：用户角色Ids")
+    @Schema(description = "查询用户：用户角色Ids")
     private Set<String>  roleVoIds;
 
-    @ApiModelProperty(value = "部门编号【当前】")
+    @Schema(description = "部门编号【当前】")
     private String deptNo;
 
-    @ApiModelProperty(value = "职位编号【当前】")
+    @Schema(description = "职位编号【当前】")
     private String postNo;
 
-    @ApiModelProperty(value = "角色Id【当前】")
+    @Schema(description = "角色Id【当前】")
     private Long roleId;
 
     @Builder

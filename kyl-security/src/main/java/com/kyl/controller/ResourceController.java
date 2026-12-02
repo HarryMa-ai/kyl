@@ -59,4 +59,28 @@ public class ResourceController {
         TreeVo deptListTree = resourceService.findDeptListTree();
         return ResponseResult.success(deptListTree);
     }
+
+    @PutMapping
+    public ResponseResult<Boolean> saveResource(@RequestBody ResourceVo resourceVo){
+        Boolean result = resourceService.saveResource(resourceVo);
+        return ResponseResult.success(result);
+    }
+
+    @PatchMapping
+    public ResponseResult<Boolean> updateResource(@RequestBody ResourceVo resourceVo){
+        Boolean result = resourceService.updateResource(resourceVo);
+        return ResponseResult.success(result);
+    }
+
+    @DeleteMapping("/{resourceNo}")
+    public ResponseResult<Boolean> deleteResource(@PathVariable String resourceNo){
+        Boolean result = resourceService.deleteResource(resourceNo);
+        return ResponseResult.success(result);
+    }
+
+    @PostMapping("/enable")
+    public ResponseResult<Boolean> updateResourceState(@RequestBody ResourceVo resourceVo){
+        Boolean result = resourceService.updateResourceState(resourceVo.getResourceNo(), resourceVo.getDataState());
+        return ResponseResult.success(result);
+    }
 }

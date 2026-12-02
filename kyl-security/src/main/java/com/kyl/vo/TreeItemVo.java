@@ -1,6 +1,6 @@
 package com.kyl.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -16,13 +16,13 @@ import java.util.List;
 @NoArgsConstructor
 public class TreeItemVo implements Serializable {
 
-    @ApiModelProperty(value = "节点ID")
+    @Schema(description = "节点ID")
     public String id;
 
-    @ApiModelProperty(value = "显示内容")
+    @Schema(description = "显示内容")
     public String label;
 
-    @ApiModelProperty(value = "子节点列表")
+    @Schema(description = "子节点列表")
     public List<TreeItemVo> children = new ArrayList<>();
 
     @Builder

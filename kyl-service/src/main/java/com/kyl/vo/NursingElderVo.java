@@ -1,18 +1,18 @@
 package com.kyl.vo;
 
 import com.kyl.base.BaseVo;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 @Data
 public class NursingElderVo extends BaseVo {
 
-    @ApiModelProperty(value = "id")
+    @Schema(description = "id")
     private Long id;
 
-    @ApiModelProperty(value = "护理员id")
+    @Schema(description = "护理员id")
     private Long nursingId;
 
-    @ApiModelProperty(value = "老人id")
+    @Schema(description = "老人id")
     private Long elderId;
 }

@@ -1,7 +1,7 @@
 package com.kyl.vo;
 
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -21,36 +21,40 @@ import java.util.List;
 public class MenuVo implements Serializable {
 
     // 设定路由的名字，一定要填写不然使用<keep-alive>时会出现各种问题
-    @ApiModelProperty(value = "路由名字")
+    @Schema(description = "路由名字")
     private  String name;
 
-    @ApiModelProperty(value = "请求路径")
+    @Schema(description = "请求路径")
     private String path;
 
-    @ApiModelProperty(value = "模块跳转目标")
+    @Schema(description = "模块跳转目标")
     private String component;
 
-    @ApiModelProperty(value = "高亮子菜单")
+    @Schema(description = "高亮子菜单")
     private String redirect;
 
     // 当设置 true 的时候该路由不会在侧边栏出现 如401，login等页面，或者如一些编辑页面/edit/1
-    @ApiModelProperty(value = "是否显示")
+    @Schema(description = "是否显示")
     private Boolean hidden;
 
-    @ApiModelProperty(value = "子菜单")
+    @Schema(description = "子菜单")
     private List<MenuVo> children;
 
-    @ApiModelProperty(value = "meta属性")
+    @Schema(description = "资源类型：s平台 c目录 m菜单 r按钮")
+    private String resourceType;
+
+    @Schema(description = "meta属性")
     private MenuMetaVo meta;
 
     @Builder
-    public MenuVo(String name, String path, String component, String redirect, Boolean hidden, List<MenuVo> children, MenuMetaVo meta) {
+    public MenuVo(String name, String path, String component, String redirect, Boolean hidden, List<MenuVo> children, String resourceType, MenuMetaVo meta) {
         this.name = name;
         this.path = path;
         this.component = component;
         this.redirect = redirect;
         this.hidden = hidden;
         this.children = children;
+        this.resourceType = resourceType;
         this.meta = meta;
     }
 }

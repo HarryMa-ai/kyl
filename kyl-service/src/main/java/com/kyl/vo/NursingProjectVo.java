@@ -1,7 +1,7 @@
 package com.kyl.vo;
 
 import com.kyl.base.BaseVo;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -12,27 +12,27 @@ import java.math.BigDecimal;
 @Data
 public class NursingProjectVo extends BaseVo {
 
-    @ApiModelProperty(value = "名称")
+    @Schema(description = "名称")
     private String name;
 
-    @ApiModelProperty(value = "排序号")
+    @Schema(description = "排序号")
     private Integer orderNo;
 
-    @ApiModelProperty(value = "单位")
+    @Schema(description = "单位")
     private String unit;
 
-    @ApiModelProperty(value = "价格")
+    @Schema(description = "价格")
     private BigDecimal price;
 
-    @ApiModelProperty(value = "图片")
+    @Schema(description = "图片")
     private String image;
 
-    @ApiModelProperty(value = "护理要求")
+    @Schema(description = "护理要求")
     private String nursingRequirement;
 
-    @ApiModelProperty(value = "状态（0：禁用，1：启用）")
+    @Schema(description = "状态（0：禁用，1：启用）")
     private Integer status;
 
-    @ApiModelProperty(value = "护理项目绑到计划的个数")
+    @Schema(description = "护理项目绑到计划的个数")
     private Integer count;
 }

@@ -1,21 +1,20 @@
 package com.kyl.dto;
 
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
 
 @Data
-@ApiModel(value = "护理人员关联老人Dto", description = "前端传入的参数对象")
+@Schema(description = "前端传入的参数对象")
 public class NursingElderDto extends BaseDto {
-    @ApiModelProperty(value = "主键")
+    @Schema(description = "主键")
     private Long id;
 
-    @ApiModelProperty(value = "护理人员id")
+    @Schema(description = "护理人员id")
     private List<Long> nursingIds;
 
-    @ApiModelProperty(value = "老人id")
+    @Schema(description = "老人id")
     private Long elderId;
 }

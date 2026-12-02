@@ -1,8 +1,7 @@
 package com.kyl.base;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -19,7 +18,7 @@ import java.util.Map;
  */
 @Data
 @NoArgsConstructor
-@ApiModel("DTO基类")
+@Schema
 public class BaseDto  implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -28,7 +27,7 @@ public class BaseDto  implements Serializable {
      *
      * 用于唯一标识一个实体对象，是数据库表中的主键字段映射。
      */
-    @ApiModelProperty(value = "主键")
+    @Schema(description = "主键")
     private Long id;
 
     /**
@@ -44,7 +43,7 @@ public class BaseDto  implements Serializable {
      *
      * 用于记录额外的说明或注释信息，可以是任意自由文本。
      */
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
     /**

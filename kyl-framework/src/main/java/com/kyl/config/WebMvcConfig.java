@@ -12,10 +12,8 @@ import com.kyl.intercept.UserTokenIntercept;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
-import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.math.BigInteger;
@@ -28,7 +26,6 @@ import java.time.format.DateTimeFormatter;
  *  webMvc高级配置
  */
 @Configuration
-@ComponentScan("springfox.documentation.swagger.web")
 public class WebMvcConfig implements WebMvcConfigurer {
 
    @Autowired
@@ -39,10 +36,11 @@ public class WebMvcConfig implements WebMvcConfigurer {
 
     //拦截的时候过滤掉swagger相关路径和登录相关接口
     private static final String[] EXCLUDE_PATH_PATTERNS = new String[]{
-            "/swagger-ui.html",
+            "/doc.html",
             "/webjars/**",
-            "/swagger-resources",
-            "/v2/api-docs",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html",
             // 登录接口
             "/customer/user/login",
             // 房型列表接口
@@ -62,30 +60,15 @@ public class WebMvcConfig implements WebMvcConfigurer {
     }
 
     //拦截的时候过滤掉swagger相关路径和登录相关接口
-    private static final String[] ADMIN_EXCLUDE_PATH_PATTERNS = new String[]{"/swagger-ui.html",
+    private static final String[] ADMIN_EXCLUDE_PATH_PATTERNS = new String[]{"/doc.html",
             "/webjars/**",
-            "/swagger-resources",
-            "/v2/api-docs",
+            "/v3/api-docs/**",
+            "/swagger-ui/**",
+            "/swagger-ui.html",
             "/customer/**",
             "/security/**",
             "/common/**",
             "/user/refresh/**"};
-
-    /**
-     * 资源路径 映射
-     */
-    @Override
-    public void addResourceHandlers(ResourceHandlerRegistry registry) {
-        //支持webjars
-        registry.addResourceHandler("/webjars/**")
-                .addResourceLocations("classpath:/META-INF/resources/webjars/");
-        //支持swagger
-        registry.addResourceHandler("swagger-ui.html")
-                .addResourceLocations("classpath:/META-INF/resources/");
-        //支持小刀
-        registry.addResourceHandler("doc.html")
-                .addResourceLocations("classpath:/META-INF/resources/");
-    }
 
     public static final String DEFAULT_DATE_FORMAT = "yyyy-MM-dd";
     public static final String DEFAULT_DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";

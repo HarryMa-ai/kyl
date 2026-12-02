@@ -2,7 +2,7 @@ package com.kyl.vo;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.kyl.base.BaseVo;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -14,44 +14,44 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class ResourceVo extends BaseVo {
 
-    @ApiModelProperty(value = "资源编号")
+    @Schema(description = "资源编号")
     private String resourceNo;
 
-    @ApiModelProperty(value = "父资源编号")
+    @Schema(description = "父资源编号")
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     private String parentResourceNo;
 
-    @ApiModelProperty(value = "资源名称")
+    @Schema(description = "资源名称")
     private String resourceName;
 
-    @ApiModelProperty(value = "资源类型：s平台 c目录 m菜单 r按钮")
+    @Schema(description = "资源类型：s平台 c目录 m菜单 r按钮")
     private String resourceType;
 
-    @ApiModelProperty(value = "请求地址")
+    @Schema(description = "请求地址")
     private String requestPath;
 
-    @ApiModelProperty(value = "权限标识")
+    @Schema(description = "权限标识")
     private String label;
 
-    @ApiModelProperty(value = "排序")
+    @Schema(description = "排序")
     private Integer sortNo;
 
-    @ApiModelProperty(value = "图标")
+    @Schema(description = "图标")
     private String icon;
 
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
-    @ApiModelProperty(value = "列表选择：选中职位Ids")
+    @Schema(description = "列表选择：选中职位Ids")
     private String[] checkedIds;
 
-    @ApiModelProperty(value = "TREE结构：选中资源编号")
+    @Schema(description = "TREE结构：选中资源编号")
     private String[] checkedResourceNos;
 
-    @ApiModelProperty(value = "角色查询资源：资源对应角色id")
+    @Schema(description = "角色查询资源：资源对应角色id")
     private String roleId;
 
-    @ApiModelProperty(value = "层级")
+    @Schema(description = "层级")
     private Integer level = 4;
 
     @Builder

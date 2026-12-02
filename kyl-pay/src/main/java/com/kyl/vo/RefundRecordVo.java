@@ -2,8 +2,7 @@ package com.kyl.vo;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.kyl.base.BaseVo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,7 +17,7 @@ import java.time.LocalDateTime;
 @Data
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
-@ApiModel(value="RefundRecordVo对象", description="")
+@Schema(description = "RefundRecordVo对象")
 public class RefundRecordVo extends BaseVo {
 
     private static final long serialVersionUID = 1L;
@@ -40,71 +39,71 @@ public class RefundRecordVo extends BaseVo {
         this.orderStatus = orderStatus;
     }
 
-    @ApiModelProperty(value = "交易系统订单号【对于三方来说：商户订单】")
+    @Schema(description = "交易系统订单号【对于三方来说：商户订单】")
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long tradingOrderNo;
 
-    @ApiModelProperty(value = "业务系统订单号")
+    @Schema(description = "业务系统订单号")
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long productOrderNo;
 
     @JsonFormat(shape = JsonFormat.Shape.STRING)
-    @ApiModelProperty(value = "本次退款订单号")
+    @Schema(description = "本次退款订单号")
     private Long refundNo;
 
-    @ApiModelProperty(value = "本次退款订单号 字符串")
+    @Schema(description = "本次退款订单号 字符串")
     private String refundNoStr;
 
-    @ApiModelProperty(value = "商户号")
+    @Schema(description = "商户号")
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long enterpriseId;
 
-    @ApiModelProperty(value = "门店主键id")
+    @Schema(description = "门店主键id")
     @JsonFormat(shape = JsonFormat.Shape.STRING)
     private Long storeId;
 
-    @ApiModelProperty(value = "退款渠道【支付宝、微信、现金】")
+    @Schema(description = "退款渠道【支付宝、微信、现金】")
     private String tradingChannel;
 
-    @ApiModelProperty(value = "退款状态【成功：2,进行中：1, 失败：3】")
+    @Schema(description = "退款状态【成功：2,进行中：1, 失败：3】")
     private Integer refundStatus;
 
-    @ApiModelProperty(value = "返回编码")
+    @Schema(description = "返回编码")
     private String refundCode;
 
-    @ApiModelProperty(value = "返回信息")
+    @Schema(description = "返回信息")
     private String refundMsg;
 
-    @ApiModelProperty(value = "备注【订单门店，桌台信息】")
+    @Schema(description = "备注【订单门店，桌台信息】")
     private String memo;
 
-    @ApiModelProperty(value = "本次退款金额")
+    @Schema(description = "本次退款金额")
     private BigDecimal refundAmount;
 
     /**
      * 开始时间
      */
-    @ApiModelProperty(value = "开始时间")
+    @Schema(description = "开始时间")
     private Integer orderStatus;
 
     /**
      * 开始时间
      */
-    @ApiModelProperty(value = "开始时间")
+    @Schema(description = "开始时间")
     private LocalDateTime startTime;
     /**
      * 结束时间
      */
-    @ApiModelProperty(value = "结束时间")
+    @Schema(description = "结束时间")
     private LocalDateTime endTime;
 
-    @ApiModelProperty(value = "页码")
+    @Schema(description = "页码")
     private int pageNum = 1;
-    @ApiModelProperty(value = "页大小")
+    @Schema(description = "页大小")
     private int pageSize = 10;
 
 
-    @ApiModelProperty(value = "订单编码")
+    @Schema(description = "订单编码")
     private String orderNo;
 
 }

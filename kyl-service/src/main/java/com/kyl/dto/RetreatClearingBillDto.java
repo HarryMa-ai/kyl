@@ -2,7 +2,7 @@ package com.kyl.dto;
 
 import com.kyl.base.BaseDto;
 import com.kyl.vo.retreat.DueBack;
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -10,7 +10,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
-@ApiModel(value = "退住单结算账单DTO", description = "退住单结算账单DTO类")
+@Schema(description = "退住单结算账单DTO类")
 public class RetreatClearingBillDto extends BaseDto {
 
     /**

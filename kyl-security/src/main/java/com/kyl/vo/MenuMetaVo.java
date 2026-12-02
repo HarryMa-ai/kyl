@@ -1,7 +1,7 @@
 package com.kyl.vo;
 
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -20,13 +20,13 @@ import java.util.List;
 @NoArgsConstructor
 public class MenuMetaVo implements Serializable {
 
-    @ApiModelProperty(value = "标题")
+    @Schema(description = "标题")
     private String title;
 
-    @ApiModelProperty(value = "图标")
+    @Schema(description = "图标")
     private String icon;
 
-    @ApiModelProperty(value = "角色")
+    @Schema(description = "角色")
     private List<String> roles;
 
     @Builder

@@ -32,4 +32,19 @@ public interface RoleService extends IService<Role> {
      * @return
      */
     PageResponse<RoleVo> findRolePage(RoleDto roleDto, Integer pageNum, Integer pageSize);
+
+    /**
+     * 新增角色（含权限分配）
+     */
+    Boolean saveRole(RoleDto roleDto);
+
+    /**
+     * 更新角色（含权限分配）
+     */
+    Boolean updateRole(RoleDto roleDto);
+
+    /**
+     * 删除角色
+     */
+    Boolean deleteRole(Long roleId);
 }

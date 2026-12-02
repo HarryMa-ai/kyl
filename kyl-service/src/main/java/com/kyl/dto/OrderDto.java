@@ -2,30 +2,29 @@ package com.kyl.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
-@ApiModel(value = "订单DTO", description = "前端传入的参数对象")
+@Schema(description = "前端传入的参数对象")
 public class OrderDto extends BaseDto {
 
-    @ApiModelProperty(value = "支付状态")
+    @Schema(description = "支付状态")
     private Byte paymentStatus;
 
-    @ApiModelProperty(value = "订单金额")
+    @Schema(description = "订单金额")
     private BigDecimal amount;
 
-    @ApiModelProperty(value = "项目ID")
+    @Schema(description = "项目ID")
     private Long projectId;
 
-    @ApiModelProperty(value = "老人ID")
+    @Schema(description = "老人ID")
     private Long elderId;
 
-    @ApiModelProperty(value = "预计到达时间")
+    @Schema(description = "预计到达时间")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime estimatedArrivalTime;
 

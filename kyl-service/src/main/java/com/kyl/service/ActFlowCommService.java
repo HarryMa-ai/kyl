@@ -13,7 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestParam;
 
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,7 +25,7 @@ import java.util.Map;
 public class ActFlowCommService extends ServiceImpl<TaskMapper, Task>{
     @Autowired
     private ActFlowCommMapper actFlowCommMapper;
-    @Autowired
+    @Autowired(required = false)
     private TaskService taskService;
     /**
      * 判断当前用户是否为当前步骤处理人，返回展示标识

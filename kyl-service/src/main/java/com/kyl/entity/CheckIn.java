@@ -7,8 +7,7 @@ import com.kyl.vo.CheckInConfigVo;
 import com.kyl.vo.NursingLevelVo;
 import com.kyl.vo.RoomVo;
 import com.kyl.vo.retreat.ElderVo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import org.apache.ibatis.type.Alias;
 
@@ -18,70 +17,70 @@ import java.time.LocalDateTime;
  * @author WanJl
  */
 @Data
-@ApiModel(value = "入住实体类", description="对应数据库中入住表结构")
+@Schema(description = "对应数据库中入住表结构")
 public class CheckIn extends BaseEntity {
 
-    @ApiModelProperty(value = "入住单号")
+    @Schema(description = "入住单号")
     private String checkInCode;
 
-    @ApiModelProperty(value = "入住标题")
+    @Schema(description = "入住标题")
     private String title;
 
-    @ApiModelProperty(value = "老人")
+    @Schema(description = "老人")
     private ElderDto elderDto;
 
-    @ApiModelProperty(value = "其他信息")
+    @Schema(description = "其他信息")
     private String otherApplyInfo;
 
-    @ApiModelProperty(value = "评估信息")
+    @Schema(description = "评估信息")
     private String reviewInfo;
 
-    @ApiModelProperty(value = "老人id")
+    @Schema(description = "老人id")
     private Long elderId;
 
-    @ApiModelProperty(value = "养老顾问")
+    @Schema(description = "养老顾问")
     private String counselor;
 
-    @ApiModelProperty(value = "入住时间")
+    @Schema(description = "入住时间")
     private LocalDateTime checkInTime;
 
-    @ApiModelProperty(value = "入住原因")
+    @Schema(description = "入住原因")
     private String reason;
 
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
-    @ApiModelProperty(value = "申请人")
+    @Schema(description = "申请人")
     private String applicat;
 
-    @ApiModelProperty(value = "申请人")
+    @Schema(description = "申请人")
     private String deptNo;
 
-    @ApiModelProperty(value = "申请人id")
+    @Schema(description = "申请人id")
     private Long applicatId;
 
-    @ApiModelProperty(value = "申请时间")
+    @Schema(description = "申请时间")
     private LocalDateTime createTime;
 
-    @ApiModelProperty(value = "流程状态，0:申请入住 1:入住评估 2:入住审批 3:入住配置 4:签约办理")
+    @Schema(description = "流程状态，0:申请入住 1:入住评估 2:入住审批 3:入住配置 4:签约办理")
     private Integer flowStatus;
 
-    @ApiModelProperty(value = "状态（1：申请中，2:已完成,3:已关闭）")
+    @Schema(description = "状态（1：申请中，2:已完成,3:已关闭）")
     private Integer status;
 
-    @ApiModelProperty(value = "老人信息Vo实体")
+    @Schema(description = "老人信息Vo实体")
     private ElderVo elderVo;
 
-    @ApiModelProperty(value = "房间信息Vo实体")
+    @Schema(description = "房间信息Vo实体")
     private RoomVo roomVo;
 
-    @ApiModelProperty(value = "入住配置Vo实体")
+    @Schema(description = "入住配置Vo实体")
     private CheckInConfigVo checkInConfigVo;
 
-    @ApiModelProperty(value = "护理等级Vo实体")
+    @Schema(description = "护理等级Vo实体")
     private NursingLevelVo nursingLevelVo;
 
-    @ApiModelProperty(value = "床位信息Vo实体")
+    @Schema(description = "床位信息Vo实体")
     private BedVo bedVo;
 
     //状态枚举类

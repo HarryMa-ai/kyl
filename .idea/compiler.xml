@@ -6,13 +6,19 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="kyl-web" />
         <module name="kyl-security" />
         <module name="kyl-framework" />
         <module name="kyl-service" />
-        <module name="kyl-common" />
         <module name="kyl-pay" />
+        <module name="kyl-web" />
+        <module name="kyi-ai" />
+        <module name="kyl-common" />
       </profile>
     </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="kyi-ai" options="-parameters" />
+    </option>
   </component>
 </project>

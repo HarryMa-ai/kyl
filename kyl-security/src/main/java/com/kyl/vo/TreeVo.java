@@ -1,6 +1,6 @@
 package com.kyl.vo;
 
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -15,7 +15,7 @@ import java.util.List;
 @NoArgsConstructor
 public class TreeVo implements Serializable {
 
-	@ApiModelProperty(value = "tree数据")
+	@Schema(description = "tree数据")
 	private List<TreeItemVo> items;
 
 	@Builder

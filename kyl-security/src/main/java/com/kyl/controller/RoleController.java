@@ -13,7 +13,7 @@ import com.kyl.utils.BeanConv;
 import com.kyl.vo.RoleVo;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**
@@ -56,4 +56,21 @@ public class RoleController {
         return ResponseResult.success(page);
     }
 
+    @PutMapping
+    public ResponseResult<Boolean> saveRole(@RequestBody RoleDto roleDto){
+        Boolean result = roleService.saveRole(roleDto);
+        return ResponseResult.success(result);
+    }
+
+    @PatchMapping
+    public ResponseResult<Boolean> updateRole(@RequestBody RoleDto roleDto){
+        Boolean result = roleService.updateRole(roleDto);
+        return ResponseResult.success(result);
+    }
+
+    @DeleteMapping("/{roleIds}")
+    public ResponseResult<Boolean> deleteRole(@PathVariable Long roleIds){
+        Boolean result = roleService.deleteRole(roleIds);
+        return ResponseResult.success(result);
+    }
 }

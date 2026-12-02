@@ -1,38 +1,37 @@
 package com.kyl.dto;
 
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
 
 @Data
-@ApiModel(value = "资金流水Dto实体", description = "前端传入的参数对象")
+@Schema(description = "前端传入的参数对象")
 public class FundFlowDto extends BaseDto {
 
-    @ApiModelProperty(value = "余额类型")
+    @Schema(description = "余额类型")
     private Integer balanceType;
 
-    @ApiModelProperty(value = "资金流向")
+    @Schema(description = "资金流向")
     private Integer fundDirection;
 
-    @ApiModelProperty(value = "关联单据号")
+    @Schema(description = "关联单据号")
     private String relatedBillNo;
 
-    @ApiModelProperty(value = "资金流水原因")
+    @Schema(description = "资金流水原因")
     private String flowReason;
 
-    @ApiModelProperty(value = "金额")
+    @Schema(description = "金额")
     private BigDecimal amount;
 
-    @ApiModelProperty(value = "老人ID")
+    @Schema(description = "老人ID")
     private Long elderId;
 
-    @ApiModelProperty(value = "老人姓名")
+    @Schema(description = "老人姓名")
     private String elderName;
 
-    @ApiModelProperty(value = "床位号")
+    @Schema(description = "床位号")
     private String bedNo;
 
 }

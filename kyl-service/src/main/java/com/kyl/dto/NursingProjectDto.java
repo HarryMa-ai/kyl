@@ -2,7 +2,7 @@ package com.kyl.dto;
 
 
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
@@ -15,7 +15,7 @@ import java.math.BigDecimal;
  * @create 2025/1/10
  */
 @Data
-@ApiModel(value = "护理项目DTO",description = "护理项目数据传输对象")
+@Schema(description = "护理项目数据传输对象")
 public class NursingProjectDto extends BaseDto {
 
     /**

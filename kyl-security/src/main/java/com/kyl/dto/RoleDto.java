@@ -1,7 +1,7 @@
 package com.kyl.dto;
 
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -13,31 +13,31 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class RoleDto extends BaseDto {
 
-    @ApiModelProperty(value = "角色名称")
+    @Schema(description = "角色名称")
     private String roleName;
 
-    @ApiModelProperty(value = "角色标识")
+    @Schema(description = "角色标识")
     private String label;
 
-    @ApiModelProperty(value = "排序")
+    @Schema(description = "排序")
     private Integer sortNo;
 
-    @ApiModelProperty(value = "备注")
+    @Schema(description = "备注")
     private String remark;
 
-    @ApiModelProperty(value = "人员查询部门：当前人员Id")
+    @Schema(description = "人员查询部门：当前人员Id")
     private String userId;
 
-    @ApiModelProperty(value = "数据范围（0自定义  1本人 2本部门及以下 3本部门 4全部）")
+    @Schema(description = "数据范围（0自定义  1本人 2本部门及以下 3本部门 4全部）")
     private String dataScope;
 
-    @ApiModelProperty(value = "是否启用（0:启用，1:禁用）")
+    @Schema(description = "是否启用（0:启用，1:禁用）")
     private String dataState;
 
-    @ApiModelProperty(value = "TREE结构：选中资源No")
+    @Schema(description = "TREE结构：选中资源No")
     private String[] checkedResourceNos;
 
-    @ApiModelProperty(value = "TREE结构：选中部门No")
+    @Schema(description = "TREE结构：选中部门No")
     private String[] checkedDeptNos;
 
     @Builder

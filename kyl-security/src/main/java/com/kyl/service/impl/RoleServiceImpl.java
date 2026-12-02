@@ -2,24 +2,31 @@ package com.kyl.service.impl;
 
 
 import cn.hutool.core.bean.BeanUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.baomidou.mybatisplus.core.conditions.update.UpdateWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.github.pagehelper.Page;
 import com.github.pagehelper.PageHelper;
 import com.kyl.base.PageResponse;
+import com.kyl.constant.SuperConstant;
 import com.kyl.dto.RoleDto;
 import com.kyl.entity.Role;
+import com.kyl.entity.RoleDept;
+import com.kyl.entity.RoleResource;
+import com.kyl.entity.UserRole;
 import com.kyl.mapper.RoleMapper;
-import com.kyl.service.DeptService;
-import com.kyl.service.ResourceService;
-import com.kyl.service.RoleService;
+import com.kyl.service.*;
 import com.kyl.utils.EmptyUtil;
+import com.kyl.utils.UserThreadLocal;
 import com.kyl.vo.DeptVo;
 import com.kyl.vo.ResourceVo;
 import com.kyl.vo.RoleVo;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -43,6 +50,12 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, Role> implements Ro
     private ResourceService resourceService;
     @Resource
     private DeptService deptService;
+    @Resource
+    private RoleResourceService roleResourceService;
+    @Resource
+    private RoleDeptService roleDeptService;
+    @Resource
+    private UserRoleService userRoleService;
 
     @Override
     public List<RoleVo> findRoleVoListByUserId(Long userId) {
@@ -105,5 +118,102 @@ public class RoleServiceImpl extends ServiceImpl<RoleMapper, Role> implements Ro
         }
 
         return roleVoPageResponse;
+    }
+
+    @Override
+    @Transactional
+    public Boolean saveRole(RoleDto roleDto) {
+        Role role = BeanUtil.toBean(roleDto, Role.class);
+        if (EmptyUtil.isNullOrEmpty(role.getDataState())) {
+            role.setDataState(SuperConstant.DATA_STATE_0);
+        }
+        role.setCreateTime(LocalDateTime.now());
+        role.setUpdateTime(LocalDateTime.now());
+        role.setCreateBy(UserThreadLocal.getMgtUserId());
+        role.setUpdateBy(UserThreadLocal.getMgtUserId());
+        save(role);
+
+        // 保存角色-资源关联
+        if (roleDto.getCheckedResourceNos() != null && roleDto.getCheckedResourceNos().length > 0) {
+            List<RoleResource> roleResources = new ArrayList<>();
+            for (String resourceNo : roleDto.getCheckedResourceNos()) {
+                roleResources.add(RoleResource.builder()
+                        .roleId(role.getId())
+                        .resourceNo(resourceNo)
+                        .build());
+            }
+            roleResourceService.saveBatch(roleResources);
+        }
+
+        // 保存角色-部门关联
+        if (roleDto.getCheckedDeptNos() != null && roleDto.getCheckedDeptNos().length > 0) {
+            List<RoleDept> roleDepts = new ArrayList<>();
+            for (String deptNo : roleDto.getCheckedDeptNos()) {
+                roleDepts.add(RoleDept.builder()
+                        .roleId(role.getId())
+                        .deptNo(deptNo)
+                        .build());
+            }
+            roleDeptService.saveBatch(roleDepts);
+        }
+
+        return true;
+    }
+
+    @Override
+    @Transactional
+    public Boolean updateRole(RoleDto roleDto) {
+        Role role = BeanUtil.toBean(roleDto, Role.class);
+        role.setUpdateBy(UserThreadLocal.getMgtUserId());
+        role.setUpdateTime(LocalDateTime.now());
+        updateById(role);
+
+        // 如果传了菜单权限，先清空旧关联再重新写入
+        if (roleDto.getCheckedResourceNos() != null) {
+            roleResourceService.getBaseMapper().deleteByRoleId(roleDto.getId());
+            if (roleDto.getCheckedResourceNos().length > 0) {
+                List<RoleResource> roleResources = new ArrayList<>();
+                for (String resourceNo : roleDto.getCheckedResourceNos()) {
+                    roleResources.add(RoleResource.builder()
+                            .roleId(roleDto.getId())
+                            .resourceNo(resourceNo)
+                            .build());
+                }
+                roleResourceService.saveBatch(roleResources);
+            }
+        }
+
+        // 如果传了部门权限，先清空旧关联再重新写入
+        if (roleDto.getCheckedDeptNos() != null) {
+            roleDeptService.getBaseMapper().deleteByRoleId(roleDto.getId());
+            if (roleDto.getCheckedDeptNos().length > 0) {
+                List<RoleDept> roleDepts = new ArrayList<>();
+                for (String deptNo : roleDto.getCheckedDeptNos()) {
+                    roleDepts.add(RoleDept.builder()
+                            .roleId(roleDto.getId())
+                            .deptNo(deptNo)
+                            .build());
+                }
+                roleDeptService.saveBatch(roleDepts);
+            }
+        }
+
+        return true;
+    }
+
+    @Override
+    @Transactional
+    public Boolean deleteRole(Long roleId) {
+        // 删除角色-资源关联
+        roleResourceService.getBaseMapper().deleteByRoleId(roleId);
+        // 删除角色-部门关联
+        roleDeptService.getBaseMapper().deleteByRoleId(roleId);
+        // 删除用户-角色关联
+        userRoleService.remove(new QueryWrapper<UserRole>().eq("role_id", roleId));
+        // 软删除角色
+        UpdateWrapper<Role> wrapper = new UpdateWrapper<>();
+        wrapper.eq("id", roleId);
+        wrapper.set("data_state", SuperConstant.DATA_STATE_1);
+        return update(wrapper);
     }
 }

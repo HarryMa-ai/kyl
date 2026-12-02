@@ -1,7 +1,7 @@
 package com.kyl.vo.retreat;
 
 import com.kyl.vo.BalanceVo;
-import io.swagger.annotations.ApiModel;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.util.List;
@@ -10,7 +10,7 @@ import java.util.List;
  * @author WanJl
  */
 @Data
-@ApiModel(description = "退住账单")
+@Schema(description = "退住账单")
 public class RetreatBillVo {
 
     /**

@@ -2,8 +2,7 @@
 package com.kyl.dto;
 
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 /**
@@ -14,50 +13,50 @@ import lombok.*;
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@ApiModel(value = "用户信息Dto", description = "前端传入的参数对象")
+@Schema(description = "前端传入的参数对象")
 public class MemberDto extends BaseDto {
     /**
      * 认证id
      */
-    @ApiModelProperty(value = "认证id")
+    @Schema(description = "认证id")
     private String authId;
     /**
      * 身份证号
      */
-    @ApiModelProperty(value = "身份证号")
+    @Schema(description = "身份证号")
     private String idCardNo;
     /**
      * 身份证号是否认证 1认证
      */
-    @ApiModelProperty(value = "身份证号是否认证 1认证")
+    @Schema(description = "身份证号是否认证 1认证")
     private Integer idCardNoVerify;
     /**
      * 手机号
      */
-    @ApiModelProperty(value = "手机号")
+    @Schema(description = "手机号")
     private String phone;
     /**
      * 姓名
      */
-    @ApiModelProperty(value = "姓名")
+    @Schema(description = "姓名")
     private String name;
 
-    @ApiModelProperty(value = "头像")
+    @Schema(description = "头像")
     private String avatar;
 
-    @ApiModelProperty(value = "openId")
+    @Schema(description = "openId")
     private String openId;
 
     /**
      * 性别
      */
-    @ApiModelProperty(value = "性别")
+    @Schema(description = "性别")
     private Integer sex;
 
     /**
      * 生日
      */
-    @ApiModelProperty(value = "生日")
+    @Schema(description = "生日")
     private String birthday;
 }
 

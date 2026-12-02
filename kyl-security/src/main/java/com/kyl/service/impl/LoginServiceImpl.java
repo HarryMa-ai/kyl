@@ -23,7 +23,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
@@ -74,7 +74,9 @@ public class LoginServiceImpl implements LoginService {
         //5、获取权限列表
         List<ResourceVo> resourceVoList = resourceService.findResourceListByUserId(userVo.getId());
         Set<String> requestPathSet = resourceVoList.stream()
-                .filter(resourceVo -> resourceVo.getResourceType().equals("r")) //过滤出按钮权限
+                .filter(resourceVo -> resourceVo.getResourceType().equals("r")
+                        || resourceVo.getResourceType().equals("m")
+                        || resourceVo.getResourceType().equals("c")) //过滤出按钮、菜单、目录权限
                 .map(ResourceVo::getRequestPath)    //获取请求路径
                 .collect(Collectors.toSet());
         userVo.setResourceRequestPaths(requestPathSet);

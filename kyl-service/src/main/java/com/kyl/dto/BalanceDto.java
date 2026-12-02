@@ -2,40 +2,39 @@ package com.kyl.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.kyl.base.BaseDto;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Data
-@ApiModel(value = "余额信息Dto", description = "前端传入的参数对象")
+@Schema(description = "前端传入的参数对象")
 public class BalanceDto extends BaseDto {
 
-    @ApiModelProperty(value = "预付款余额")
+    @Schema(description = "预付款余额")
     private BigDecimal prepaidBalance;
 
-    @ApiModelProperty(value = "押金金额")
+    @Schema(description = "押金金额")
     private BigDecimal depositAmount;
 
-    @ApiModelProperty(value = "欠费金额")
+    @Schema(description = "欠费金额")
     private BigDecimal arrearsAmount;
 
-    @ApiModelProperty(value = "缴费截止日期")
+    @Schema(description = "缴费截止日期")
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime paymentDeadline;
 
-    @ApiModelProperty(value = "状态")
+    @Schema(description = "状态")
     private Integer status;
 
-    @ApiModelProperty(value = "老人ID")
+    @Schema(description = "老人ID")
     private Long elderId;
 
-    @ApiModelProperty(value = "老人姓名")
+    @Schema(description = "老人姓名")
     private String elderName;
 
-    @ApiModelProperty(value = "床位号")
+    @Schema(description = "床位号")
     private String bedNo;
 
 }

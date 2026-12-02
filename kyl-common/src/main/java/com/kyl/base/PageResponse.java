@@ -7,8 +7,7 @@ import cn.hutool.core.convert.Convert;
 import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.Page;
 import com.kyl.utils.ConvertHandler;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 
 import java.util.Collections;
@@ -24,25 +23,25 @@ import java.util.function.Function;
  * @create 2024/12/25
  */
 @Data
-@ApiModel(value = "分页数据消息体", description = "分页数据统一对象")
+@Schema(description = "分页数据统一对象")
 @Builder
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @NoArgsConstructor
 public class PageResponse<T> {
 
-    @ApiModelProperty(value = "总条目数", required = true)
+    @Schema(description = "总条目数", requiredMode = Schema.RequiredMode.REQUIRED)
     private Long total = 0L;
 
-    @ApiModelProperty(value = "页尺寸", required = true)
+    @Schema(description = "页尺寸", requiredMode = Schema.RequiredMode.REQUIRED)
     private Integer pageSize = 0;
 
-    @ApiModelProperty(value = "总页数", required = true)
+    @Schema(description = "总页数", requiredMode = Schema.RequiredMode.REQUIRED)
     private Long pages = 0L;
 
-    @ApiModelProperty(value = "页码", required = true)
+    @Schema(description = "页码", requiredMode = Schema.RequiredMode.REQUIRED)
     private Integer page = 0;
 
-    @ApiModelProperty(value = "数据列表", required = true)
+    @Schema(description = "数据列表", requiredMode = Schema.RequiredMode.REQUIRED)
     private List<T> records = Collections.EMPTY_LIST;
 
     /**
