@@ -5,7 +5,7 @@
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.kyl</groupId>
-    <artifactId>kyl</artifactId>
+    <artifactId>kyl-backed</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
     <!--模块列表-当前项目中包含的子模块-->
